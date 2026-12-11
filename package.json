@@ -70,7 +70,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.13.0",
+    "globals": "^17.15.0",
     "highlight.js": "^11.11.0",
     "i18next": "^26.5.11",
     "marked": "^18.1.2",
