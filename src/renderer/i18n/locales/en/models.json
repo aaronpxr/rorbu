@@ -1,0 +1,133 @@
+{
+  "toast": {
+    "ready": "{{name}} is ready",
+    "readyBody": "{{quant}} · downloaded to your models folder",
+    "downloadFailed": "{{name}} failed to download",
+    "searchFailed": "Search failed",
+    "loadFailed": "Could not load that model",
+    "loaded": "{{name}} is loaded",
+    "local": "local"
+  },
+  "fit": {
+    "fits": "Fits — needs {{size}}",
+    "tight_one": "Tight — {{count}} layer runs on the CPU",
+    "tight_other": "Tight — {{count}} layers run on the CPU",
+    "tightPlain": "Tight — parts run on the CPU",
+    "wontFit": "Won’t fit — needs {{size}}"
+  },
+  "download": {
+    "paused": "Paused: {{name}}",
+    "failed": "Failed: {{name}}",
+    "downloading": "Downloading {{name}}",
+    "part": "file {{index}}/{{count}}",
+    "verifying": "verifying…",
+    "rate": "{{received}} · {{speed}}/s · {{eta}}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "cancel": "Cancel",
+    "progress": "Download progress"
+  },
+  "card": {
+    "installed": "Installed",
+    "ctx": "{{value}} ctx",
+    "downloads": "{{value}} downloads",
+    "quants": "Show every quantisation",
+    "load": "Load",
+    "get": "Get",
+    "getAnyway": "Get anyway",
+    "notInLibrary": "{{name}} is not in the library",
+    "notInLibraryBody": "Rescan the models folder, or download it again.",
+    "startFailed": "Could not start {{name}}"
+  },
+  "quant": {
+    "title": "Quantisations — {{name}}",
+    "collapse": "Collapse",
+    "reading": "Reading the repository…",
+    "col": {
+      "quant": "Quant",
+      "size": "Size",
+      "memory": "Memory",
+      "speed": "Tok/s",
+      "quality": "Quality"
+    },
+    "note": "Speeds estimated for {{device}} at 8k context. Quality is the published MMLU delta versus the F16 weights.",
+    "machine": "this machine",
+    "downloading": "Downloading {{quant}}",
+    "lossless": "lossless",
+    "tooLarge": "too large",
+    "recommended": "Recommended",
+    "get": "Get",
+    "startFailed": "The download could not start"
+  },
+  "installed": {
+    "title": "On this machine",
+    "rescan": "Rescan",
+    "renameFailed": "Renaming failed",
+    "nameField": "Model name",
+    "renameHint": "Double-click to rename",
+    "loaded": "Loaded",
+    "measured": "{{value}} tok/s",
+    "rename": "Rename",
+    "reveal": "Show in folder",
+    "delete": "Delete from disk",
+    "load": "Load"
+  },
+  "delete": {
+    "title": "Delete {{name}}?",
+    "body": "The weights are removed from the disk. Only downloading them again brings them back.",
+    "frees": "{{size}} are freed",
+    "from": "From {{repo}}",
+    "loaded": "The model is loaded right now and will be unloaded",
+    "lastUsed": "Last used: {{when}}",
+    "never": "never",
+    "confirm": "Delete from disk",
+    "done": "{{name}} deleted",
+    "freed": "{{size}} freed"
+  },
+  "view": {
+    "title": "Models",
+    "summary": "{{count}} installed · {{size}} on disk",
+    "free": "{{size}} free",
+    "search": "Search Hugging Face",
+    "clear": "Clear search",
+    "import": "Import",
+    "expert": "Expert mode",
+    "results": "Results for “{{query}}”",
+    "noResults": "Nothing on Hugging Face matches that, at least not as GGUF.",
+    "recommended": "Recommended for your machine",
+    "noCatalogue": "The catalogue is unavailable — you are offline, or Hugging Face is unreachable. Import a .gguf file instead.",
+    "trending": "Trending on Hugging Face",
+    "installed": "Installed",
+    "get": "Get"
+  },
+  "capability": {
+    "chat": "chat",
+    "code": "code",
+    "vision": "vision",
+    "embedding": "embeddings",
+    "tools": "tools",
+    "reasoning": "reasoning"
+  },
+  "blurb": {
+    "gguf": "{{params}} GGUF build.",
+    "ggufDownloads": "{{params}} GGUF build, {{downloads}} downloads.",
+    "curated": {
+      "qwen3-14b": "Best all-rounder at this size. Strong reasoning, 128k context.",
+      "qwen3-coder-30b": "MoE — runs like a 3B while thinking like a 30B. The code agent’s default.",
+      "llama-3.3-70b": "Frontier-class writing quality, but heavy — plan for 48 GB.",
+      "llama-3.2-3b": "Tiny and instant. Good for quick questions and autocomplete.",
+      "qwen3-8b": "The smallest Qwen3 that still writes a decent page. Good ceiling for a 16 GB machine.",
+      "qwen3-4b": "The sweet spot on 8 GB. Handles chat and small edits well; design output is plain but usable.",
+      "gemma-3-4b": "Small enough for 8 GB and it can see — the only way to use design reference images on a light machine.",
+      "qwen2.5-coder-3b": "Quick, focused edits on a light machine. Not a planner — give it one file at a time.",
+      "phi-4-mini": "Dense and maths-leaning for its size. Follows instructions unusually tightly.",
+      "qwen3-1.7b": "Runs anywhere, answers instantly. Fine for quick questions, out of its depth on real work.",
+      "mistral-small-3.2": "Fast European alternative, Apache 2.0.",
+      "gemma-3-12b": "Vision input, good at summarising.",
+      "nomic-embed-v2": "Embeddings for file search.",
+      "deepseek-r1-32b": "Shows its work. Slow, but the best local reasoning at 24 GB.",
+      "qwen2.5-coder-7b": "Small, quick and surprisingly good at edits.",
+      "phi-4": "Dense, maths-heavy, punches above its size."
+    }
+  }
+}

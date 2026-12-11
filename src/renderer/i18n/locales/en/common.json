@@ -1,0 +1,96 @@
+{
+  "actions": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "back": "Back",
+    "dismiss": "Dismiss",
+    "delete": "Delete",
+    "rename": "Rename",
+    "copy": "Copy",
+    "remove": "Remove",
+    "send": "Send",
+    "stop": "Stop",
+    "retry": "Try again",
+    "openSettings": "Open settings",
+    "more": "More actions"
+  },
+  "boot": {
+    "starting": "Starting Rorbu",
+    "reading": "Reading your hardware and model library.",
+    "failed": "Rorbu could not start",
+    "tryAgain": "Try again"
+  },
+  "skipToContent": "Skip to content",
+  "modes": {
+    "chat": "Chat",
+    "code": "Code",
+    "design": "Design",
+    "models": "Models",
+    "settings": "Settings"
+  },
+  "rail": {
+    "label": "Workspaces",
+    "modelsNeedAttention": "Models – downloads running or nothing installed yet"
+  },
+  "titlebar": {
+    "search": "Search chats, files, models",
+    "local": "Local",
+    "localOffline": "Local · offline",
+    "localHint": "Every answer is generated on this machine; only the model catalogue uses the network",
+    "offlineHint": "Everything runs on this machine, and offline mode blocks the catalogue too",
+    "hardware": "Hardware and network status"
+  },
+  "statusbar": {
+    "label": "Status",
+    "switchModel": "Switch model",
+    "noModel": "no model loaded",
+    "tokensPerSec": "{{value}} tok/s",
+    "cpuFallback": "CPU only",
+    "server": "server {{count}}",
+    "serverHint": "Local API server on {{url}}",
+    "hardware": "Hardware",
+    "dirty_one": "{{count}} changed file",
+    "dirty_other": "{{count}} changed files",
+    "offline": "offline",
+    "local": "local",
+    "offlineHint": "Offline mode — the model catalogue and downloads are blocked too",
+    "localHint": "Every answer is generated on this machine; only the model catalogue uses the network"
+  },
+  "toasts": {
+    "region": "Notifications"
+  },
+  "confirm": {
+    "cancel": "Cancel"
+  },
+  "eta": {
+    "hours": "{{h}} h {{m}} min left",
+    "minutes": "{{m}} min {{s}} s left",
+    "seconds": "{{s}} s left"
+  },
+  "errors": {
+    "network": "Could not reach the server. Check the connection, or whether offline mode is on.",
+    "interrupted": "The connection was interrupted before the answer was complete.",
+    "refused": "Nothing is listening at that address. Is the runtime or the server running?",
+    "diskFull": "The disk is full. Free some space and try again.",
+    "permission": "Rorbu is not allowed to write there. Pick another folder or check its permissions.",
+    "notFound": "The file or folder is no longer there.",
+    "unauthorized": "The server refused the request (sign-in needed). For gated models, add a Hugging Face token under Settings → Privacy.",
+    "timeout": "That took too long and was stopped."
+  },
+  "announce": {
+    "replying": "Rorbu is replying",
+    "replied": "Answer finished",
+    "approval": "The agent is waiting for you: {{question}} {{summary}}",
+    "designDone": "The design is ready"
+  },
+  "saveFailed": "Could not save that setting",
+  "modelChip": {
+    "choose": "Choose a model",
+    "none": "No models yet",
+    "switch": "Switch the loaded model"
+  },
+  "markdown": {
+    "copy": "Copy",
+    "code": "code"
+  }
+}

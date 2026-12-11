@@ -1,0 +1,160 @@
+# A domain the project actually controls. The bundle ID, the NSIS GUID and
+# the macOS privacy grants all hang off this, so it must not change once the
+# app is released.
+appId: io.github.aaronpxr.rorbu
+productName: Rorbu
+copyright: Copyright © 2026 aaronpxr
+directories:
+  buildResources: build
+  # Inside the project, ignored by git. This used to be ${env.HOME}/Builds/…,
+  # and Windows sets no HOME, so `dist:win` died before it built anything.
+  # macOS has its own reason to build elsewhere — codesign refuses inside an
+  # iCloud-synced folder (~/Desktop, ~/Documents) with "resource fork, Finder
+  # information, or similar detritus not allowed" — so `npm run dist:mac` puts
+  # its output under ~/Builds/Rorbu instead. Override any build with
+  # electron-builder -c.directories.output=<path>.
+  output: release/${version}
+files:
+  - out/**/*
+  - package.json
+  - '!**/{.eslintrc,.editorconfig,.prettierrc,tsconfig*.json}'
+  - '!**/*.map'
+  # .DS_Store carries com.apple.FinderInfo, which codesign refuses outright.
+  - '!**/.DS_Store'
+  # PDF ballast, about three quarters of the payload. Rorbu only pulls text
+  # out of a PDF, through pdfjs-dist/legacy/build/pdf.mjs and the worker it
+  # loads beside it. The canvas binding is pdfjs's optional page renderer: 32 MB
+  # of native code per platform that would need signing, and a cross-arch
+  # build would ship the wrong one. pdfjs logs that it is missing and reads
+  # text regardless. The browser builds, viewer, typings, minified twins and
+  # the CMap/font data (only read when a cMapUrl is passed, which Rorbu never
+  # does) are dead weight in a Node process. pdfjs 6 added wasm/ (image
+  # decoders and the form-script sandbox) and iccs/ (colour profiles): both
+  # only loaded through a wasmUrl/iccUrl, which Rorbu never passes either.
+  - '!node_modules/@napi-rs/**'
+  - '!node_modules/pdfjs-dist/{build,web,image_decoders,types,cmaps,standard_fonts,wasm,iccs}/**'
+  - '!node_modules/pdfjs-dist/legacy/{web,image_decoders}/**'
+  - '!node_modules/pdfjs-dist/legacy/build/{*.min.mjs,pdf.sandbox*}'
+  # Shipped as plain files below instead, where the Help menu can open them.
+  - '!out/THIRD_PARTY_NOTICES.txt'
+# Rorbu's own licence and the licences of everything it ships (R10). The
+# renderer bundle keeps none of its libraries' licence comments, so without
+# this file the app carried no notice for React, marked, DOMPurify or Inter.
+# `npm run build` writes it.
+extraResources:
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: out/THIRD_PARTY_NOTICES.txt
+    to: THIRD_PARTY_NOTICES.txt
+# Electron fuses are switches compiled into the binary. Left at their defaults,
+# any local process could run Rorbu as plain Node (ELECTRON_RUN_AS_NODE) or
+# inject code through NODE_OPTIONS / --inspect — and on macOS inherit the folder
+# access the user granted Rorbu. The app itself needs none of that, and the
+# asar is checked against the signed binary so it cannot be swapped on disk.
+# GrantFileProtocolExtraPrivileges stays on: the renderer loads from file://.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+  # Flipping a fuse rewrites the Electron binary and breaks its ad-hoc
+  # signature; Apple Silicon then kills an unsigned build on launch. A real
+  # Developer ID signature is applied afterwards either way, so this only
+  # matters for the unsigned builds CI packs and starts.
+  resetAdHocDarwinSignature: true
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  icon: build/icon.icns
+  darkModeSupport: true
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: Rorbu never records audio.
+    NSCameraUsageDescription: Rorbu never uses the camera.
+dmg:
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+    - target: portable
+      arch: [x64, arm64]
+  icon: build/icon.ico
+# Each Windows target names its own file. The portable exe used to inherit the
+# installer's name, and whichever was built last overwrote the other.
+nsis:
+  # One installer per architecture rather than one carrying both: half the
+  # download, and electron-updater picks the file whose name holds the running
+  # arch. With the universal installer on as well, `${arch}` in the name made
+  # three installers out of two architectures.
+  buildUniversalInstaller: false
+  artifactName: ${productName}-${version}-${arch}-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  # Once, on install. `always` put a shortcut the user had deleted back on the
+  # desktop with every update.
+  createDesktopShortcut: true
+  shortcutName: Rorbu
+portable:
+  # Likewise one exe per architecture; Windows on ARM ran the x64 one emulated.
+  buildUniversalInstaller: false
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}
+appImage:
+  # The default leaves x64 out of the name, so the two AppImages read as
+  # "the" one and an arm64 one.
+  artifactName: ${productName}-${version}-${arch}.${ext}
+# The AppImage runtime of the default toolset writes --no-sandbox into the
+# embedded .desktop file, so the AppImage ran without Chromium's sandbox even
+# where user namespaces work. Toolset 1.0.3 does not. .deb and .rpm install an
+# AppArmor profile and keep the sandbox regardless.
+toolsets:
+  appimage: '1.0.3'
+linux:
+  target:
+    - target: AppImage
+      arch: [x64, arm64]
+    - target: deb
+      arch: [x64, arm64]
+    - target: rpm
+      arch: [x64]
+  maintainer: aaronpxr <124502420+aaronpxr@users.noreply.github.com>
+  category: Development
+  icon: build/icon.png
+  # The .desktop file is named after package.json's desktopName, which is also
+  # the app_id Electron gives its windows — so the dock groups them under it.
+  syncDesktopName: true
+  desktop:
+    entry:
+      Name: Rorbu
+      Comment: Local AI workspace — chat, code agent, design agent
+      Categories: Development;Utility;
+# Update feed. Set this to your GitHub repository and Rorbu will check for new
+# versions on launch and from Help → Nach Updates suchen; leave it out and the
+# updater does nothing at all rather than failing quietly.
+#
+#   publish:
+#     provider: github
+#     owner: <your-github-user>
+#     repo: rorbu
+#
+# `npm run dist -- --publish always` then uploads the artefacts and the
+# latest*.yml manifests the updater reads.
+publish: null

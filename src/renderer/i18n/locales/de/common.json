@@ -1,0 +1,96 @@
+{
+  "actions": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "dismiss": "Ausblenden",
+    "delete": "Löschen",
+    "rename": "Umbenennen",
+    "copy": "Kopieren",
+    "remove": "Entfernen",
+    "send": "Senden",
+    "stop": "Stopp",
+    "retry": "Erneut versuchen",
+    "openSettings": "Einstellungen öffnen",
+    "more": "Weitere Aktionen"
+  },
+  "boot": {
+    "starting": "Rorbu startet",
+    "reading": "Hardware und Modellbibliothek werden gelesen.",
+    "failed": "Rorbu konnte nicht starten",
+    "tryAgain": "Erneut versuchen"
+  },
+  "skipToContent": "Zum Inhalt springen",
+  "modes": {
+    "chat": "Chat",
+    "code": "Code",
+    "design": "Design",
+    "models": "Modelle",
+    "settings": "Einstellungen"
+  },
+  "rail": {
+    "label": "Arbeitsbereiche",
+    "modelsNeedAttention": "Modelle – Downloads laufen oder es ist noch keins installiert"
+  },
+  "titlebar": {
+    "search": "Chats, Dateien, Modelle durchsuchen",
+    "local": "Lokal",
+    "localOffline": "Lokal · offline",
+    "localHint": "Jede Antwort entsteht auf diesem Rechner; nur der Modellkatalog nutzt das Netz",
+    "offlineHint": "Alles läuft auf diesem Rechner, und der Offline-Modus sperrt auch den Katalog",
+    "hardware": "Hardware- und Netzwerkstatus"
+  },
+  "statusbar": {
+    "label": "Status",
+    "switchModel": "Modell wechseln",
+    "noModel": "kein Modell geladen",
+    "tokensPerSec": "{{value}} tok/s",
+    "cpuFallback": "nur CPU",
+    "server": "Server {{count}}",
+    "serverHint": "Lokaler API-Server auf {{url}}",
+    "hardware": "Hardware",
+    "dirty_one": "{{count}} geänderte Datei",
+    "dirty_other": "{{count}} geänderte Dateien",
+    "offline": "offline",
+    "local": "lokal",
+    "offlineHint": "Offline-Modus – auch Modellkatalog und Downloads sind gesperrt",
+    "localHint": "Jede Antwort entsteht auf diesem Rechner; nur der Modellkatalog nutzt das Netz"
+  },
+  "toasts": {
+    "region": "Meldungen"
+  },
+  "confirm": {
+    "cancel": "Abbrechen"
+  },
+  "eta": {
+    "hours": "noch {{h}} Std. {{m}} Min.",
+    "minutes": "noch {{m}} Min. {{s}} Sek.",
+    "seconds": "noch {{s}} Sek."
+  },
+  "errors": {
+    "network": "Der Server war nicht erreichbar. Prüfe die Verbindung oder ob der Offline-Modus an ist.",
+    "interrupted": "Die Verbindung brach ab, bevor die Antwort vollständig war.",
+    "refused": "Unter dieser Adresse antwortet nichts. Läuft die Runtime bzw. der Server?",
+    "diskFull": "Der Datenträger ist voll. Mach etwas Platz frei und versuch es noch einmal.",
+    "permission": "Rorbu darf dort nicht schreiben. Wähl einen anderen Ordner oder prüf die Berechtigungen.",
+    "notFound": "Die Datei oder der Ordner ist nicht mehr da.",
+    "unauthorized": "Der Server hat die Anfrage abgelehnt (Anmeldung nötig). Für zugangsbeschränkte Modelle trag unter Einstellungen → Datenschutz ein Hugging-Face-Token ein.",
+    "timeout": "Das hat zu lange gedauert und wurde abgebrochen."
+  },
+  "announce": {
+    "replying": "Rorbu antwortet",
+    "replied": "Antwort fertig",
+    "approval": "Der Agent wartet auf dich: {{question}} {{summary}}",
+    "designDone": "Das Design ist fertig"
+  },
+  "saveFailed": "Die Einstellung konnte nicht gespeichert werden",
+  "modelChip": {
+    "choose": "Modell wählen",
+    "none": "Noch keine Modelle",
+    "switch": "Geladenes Modell wechseln"
+  },
+  "markdown": {
+    "copy": "Kopieren",
+    "code": "Code"
+  }
+}

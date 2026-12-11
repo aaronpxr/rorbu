@@ -1,0 +1,126 @@
+{
+  "groups": {
+    "pinned": "Pinned",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "week": "This week",
+    "month": "This month",
+    "older": "Older"
+  },
+  "row": {
+    "writing": "writing…",
+    "noModel": "no model",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "rename": "Rename",
+    "archive": "Archive",
+    "unarchive": "Move back from the archive",
+    "delete": "Delete",
+    "renameField": "Chat title"
+  },
+  "delete": {
+    "title": "Delete this chat?",
+    "body": "“{{title}}” will be deleted for good.",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "attachments_one": "{{count}} attachment — its copy is deleted too",
+    "attachments_other": "{{count}} attachments — their copies are deleted too",
+    "confirm": "Delete"
+  },
+  "sidebar": {
+    "label": "Chats",
+    "newChat": "New chat",
+    "search": "Search chats",
+    "clearSearch": "Clear search",
+    "nothing": "Nothing matches “{{query}}”.",
+    "nothingArchived": "Nothing archived.",
+    "empty": "No chats yet. Ask something below.",
+    "back": "Back to chats",
+    "archived": "Archived",
+    "archivedCount": "Archived ({{count}})"
+  },
+  "reasoning": {
+    "thinking": "Thinking…",
+    "done": "Reasoning"
+  },
+  "message": {
+    "copied": "Copied",
+    "copy": "Copy",
+    "regenerate": "Regenerate",
+    "edit": "Edit and regenerate",
+    "stats": "{{tokens}} tok · {{speed}} tok/s · {{ttft}} s",
+    "pages": "{{count}} p.",
+    "cutOff": "Cut off",
+    "cutOffHint": "The answer reached the token limit and stops mid-way. Raise Max response tokens in Settings → Inference defaults, or ask the model to go on.",
+    "trimmed_one": "{{count}} earlier message left out",
+    "trimmed_other": "{{count}} earlier messages left out",
+    "trimmedHint": "The context window was full, so the oldest messages were not sent with this question and the answer does not know them. Start a new chat, or raise the context length in Settings → Inference defaults."
+  },
+  "edit": {
+    "note": "Everything after this is generated again.",
+    "cancel": "Cancel",
+    "send": "Send",
+    "field": "Your message"
+  },
+  "tuning": {
+    "title": "Only for this chat",
+    "reset": "Back to the defaults",
+    "close": "Close",
+    "temperature": "Temperature",
+    "topP": "Top P",
+    "maxTokens": "Max. tokens",
+    "note": "The defaults under Settings → Inference defaults stay as they are.",
+    "buttonActive": "Only for this chat — click to change",
+    "button": "Set sampling for this chat only, without changing the defaults",
+    "temp": "Temp {{value}}"
+  },
+  "composer": {
+    "drop": "Drop to attach",
+    "tokens": "{{value}} tok",
+    "remove": "Remove {{name}}",
+    "replying": "Rorbu is replying…",
+    "placeholder": "Reply to Rorbu…",
+    "field": "Message",
+    "attach": "Attach",
+    "stop": "Stop",
+    "send": "Send",
+    "context": "Context used: {{used}} of {{total}} tokens"
+  },
+  "view": {
+    "newChat": "New chat",
+    "export": "Export as Markdown",
+    "exported": "Exported",
+    "emptyTitle": "Ask Rorbu anything",
+    "emptyBody": "Everything runs on the model loaded on this machine. Attach a file and it goes straight into the prompt — nothing is uploaded.",
+    "noModelsTitle": "No models installed yet",
+    "noModelsBody": "Download a model and Rorbu works completely offline. The Models tab suggests ones that fit your hardware.",
+    "browse": "Browse models",
+    "messages": "Messages",
+    "older_one": "Show {{count}} older message",
+    "older_other": "Show {{count}} older messages"
+  },
+  "menu": {
+    "rename": "Rename",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "archive": "Archive",
+    "unarchive": "Move back from the archive",
+    "delete": "Delete…",
+    "deleteKey": "Del",
+    "copy": "Copy message",
+    "regenerate": "Regenerate",
+    "edit": "Edit and regenerate"
+  },
+  "toast": {
+    "generationFailed": "The answer could not be generated",
+    "generationFailedIn": "The answer in “{{title}}” could not be generated",
+    "aChat": "a chat",
+    "startFailed": "Could not start a chat",
+    "sendFailed": "Could not send that",
+    "attachFailed": "Could not attach that"
+  }
+}

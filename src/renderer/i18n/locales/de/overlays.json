@@ -1,0 +1,111 @@
+{
+  "palette": {
+    "label": "Befehlspalette",
+    "placeholder": "Befehl, Chat, Datei oder Modell…",
+    "results": "Ergebnisse",
+    "nothing": "Nichts passt zu „{{query}}“.",
+    "groups": {
+      "actions": "Aktionen",
+      "goto": "Gehe zu",
+      "chats": "Chats",
+      "models": "Modelle",
+      "files": "Dateien"
+    },
+    "newChat": "Neuer Chat",
+    "agent": "Dem Code-Agenten schreiben",
+    "design": "Design beginnen",
+    "switchModel": "Modell wechseln…",
+    "openProject": "Projekt öffnen…",
+    "importModel": "GGUF-Datei importieren…",
+    "unload": "Aktuelles Modell entladen",
+    "onboarding": "Ersteinrichtung erneut starten",
+    "modelsFolder": "Modellordner öffnen",
+    "toggleSidebar": "Seitenleiste ein-/ausblenden",
+    "models": "Modelle",
+    "settings": "Einstellungen",
+    "loadModel": "{{name}} laden"
+  },
+  "hardware": {
+    "title": "Läuft auf diesem Rechner",
+    "unified": "Gemeinsamer Speicher",
+    "vram": "VRAM",
+    "ram": "Arbeitsspeicher",
+    "cpu": "CPU",
+    "noModel": "Kein Modell geladen",
+    "ttft": "{{seconds}} s bis zum ersten Token",
+    "offline": "Offline – nichts nutzt das Netz",
+    "online": "Antworten entstehen lokal; nur der Katalog geht online",
+    "settings": "Recheneinstellungen",
+    "status": {
+      "idle": "bereit zum Laden",
+      "starting": "startet",
+      "loading": "lädt",
+      "ready": "bereit",
+      "generating": "schreibt",
+      "stopping": "hält an",
+      "error": "Fehler"
+    }
+  },
+  "picker": {
+    "title": "Modell wechseln",
+    "getMore": "Weitere Modelle holen",
+    "import": ".gguf importieren",
+    "unload": "Entladen",
+    "filter": "Eigene Modelle filtern",
+    "nothing": "Nichts passt zu „{{query}}“.",
+    "empty": "Noch keine Modelle installiert. Lade im Tab „Modelle“ eins herunter oder importiere eine .gguf-Datei, die du schon hast.",
+    "emptyExternal": "Noch keine eigenen Modelle. Das gerade geladene läuft in einer anderen App auf diesem Rechner (unten).",
+    "vision": "Bilder",
+    "reasons": "Denkt nach",
+    "measured": "{{value}} tok/s gemessen",
+    "ctx": "{{value}} Kontext",
+    "alsoRunning": "Läuft außerdem auf diesem Rechner",
+    "contextLength": "Kontextlänge",
+    "contextHint": "Mehr Kontext braucht mehr Speicher. Gilt ab dem nächsten Laden eines Modells."
+  },
+  "onboarding": {
+    "label": "Ersteinrichtung",
+    "step": "Schritt {{step}} von {{total}}",
+    "machine": {
+      "title": "Das ist dein Rechner",
+      "found": "Rorbu hat <strong>{{device}}</strong> gefunden und rechnet mit {{backend}}. Das lässt sich später in den Einstellungen ändern.",
+      "deviceWithVram": "{{model}} mit {{vram}}",
+      "cpuLine": "{{cores}} Kerne · {{ram}} RAM · {{os}}",
+      "ready": "Bereit",
+      "runtimeReady": "Die Inferenz-Runtime ist installiert und bereit.",
+      "runtimeNeeded": "Rorbu braucht sie, um Modelle auszuführen. Je nach Backend etwa 60–400 MB.",
+      "progress": "{{phase}}… {{progress}}",
+      "installing": "Wird installiert",
+      "install": "Installieren",
+      "continue": "Weiter",
+      "promise": "Die Erkennung läuft lokal."
+    },
+    "models": {
+      "title": "Such dir ein erstes Modell aus",
+      "lede": "Diese laufen gut auf <strong>{{device}}</strong> – weitere kannst du später hinzufügen.",
+      "fits": "Passt",
+      "tight": "Knapp",
+      "noCatalogue": "Gerade kein Katalog",
+      "noCatalogueHint": "Hugging Face ist nicht erreichbar. Du kannst stattdessen im Tab „Modelle“ eine .gguf-Datei importieren.",
+      "download_one": "{{count}} laden und weiter",
+      "download_other": "{{count}} laden und weiter",
+      "continue": "Weiter",
+      "skip": "Überspringen – ich wähle später",
+      "promise": "Hochgeladen wird nichts. Niemals."
+    },
+    "defaults": {
+      "title": "Deine Grundeinstellungen",
+      "lede": "Alles hier bleibt auf diesem Rechner, solange du nichts anderes sagst.",
+      "offline": "Offline-Modus",
+      "offlineHint": "Antworten entstehen immer hier. Das sperrt außerdem Modellkatalog und Downloads.",
+      "commands": "Agent darf Befehle ausführen",
+      "commandsHint": "„Erst fragen“ ist der sichere Mittelweg – du gibst jeden einzeln frei.",
+      "warm": "Modell warm halten",
+      "warmHint": "Schnelleres erstes Token, etwas mehr Abwärme im Leerlauf.",
+      "start": "Rorbu verwenden",
+      "back": "Zurück"
+    },
+    "couldNotStart": "{{name}} konnte nicht gestartet werden",
+    "installFailed": "Runtime-Installation fehlgeschlagen"
+  }
+}

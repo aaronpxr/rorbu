@@ -1,0 +1,145 @@
+{
+  "common": {
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "delete": "Löschen",
+    "close": "Schließen",
+    "error": "Etwas ist schiefgegangen: {{message}}"
+  },
+  "tabs": {
+    "chats": "Chats",
+    "models": "Modelle",
+    "agent": "Agent",
+    "settings": "Einstellungen"
+  },
+  "link": {
+    "none": "Mit keinem Computer verbunden",
+    "searching": "Suche {{name}} …",
+    "open": "Verbunden mit {{name}}",
+    "reconnecting": "Verbindung verloren, verbinde neu …",
+    "offline": "{{name}} ist nicht erreichbar. Ist er wach und im selben Netz?",
+    "unauthorized": "{{name}} hat dieses Telefon entfernt. Bitte neu koppeln.",
+    "pin_mismatch": "Unter dieser Adresse meldet sich ein anderes Zertifikat. Neu koppeln, falls Rorbu dort neu installiert wurde."
+  },
+  "pair": {
+    "title": "Mit deinem Computer verbinden",
+    "intro": "Öffne am Computer Rorbu → Einstellungen → Telefon und scanne den Code, der dort angezeigt wird.",
+    "permissionNeeded": "Rorbu braucht die Kamera, um den Kopplungscode zu lesen.",
+    "grantCamera": "Kamera erlauben",
+    "pasteLabel": "Oder den Kopplungscode einfügen",
+    "pastePlaceholder": "Kopplungscode (JSON)",
+    "pasteSubmit": "Verbinden",
+    "pairing": "Verbinde mit {{name}} …",
+    "problem": {
+      "not_rorbu": "Das ist kein Rorbu-Kopplungscode.",
+      "version": "Dieser Code stammt aus einer anderen Rorbu-Version. Bitte beide Apps aktualisieren.",
+      "expired": "Dieser Code ist abgelaufen. Lass dir am Computer einen neuen anzeigen.",
+      "invalid": "Dieser Kopplungscode ist beschädigt. Lass dir am Computer einen neuen anzeigen."
+    },
+    "failure": {
+      "unreachable": "Dein Computer ist nicht erreichbar. Sind beide im selben Netz, und ist der Computer wach?",
+      "pin_mismatch": "Unter dieser Adresse hat ein anderes Gerät geantwortet. Die Kopplung wurde zum Schutz deiner Daten abgebrochen.",
+      "refused": "Dein Computer hat abgelehnt: {{message}}"
+    }
+  },
+  "chats": {
+    "empty": "Noch keine Chats.",
+    "notPaired": "Verbinde dich mit Rorbu auf deinem Computer, um dessen Modelle und Chats zu nutzen, oder lade ein kleines Modell, um auf diesem Telefon zu chatten.",
+    "connect": "Mit Computer verbinden",
+    "newDesktop": "Neuer Chat auf dem Computer",
+    "newDevice": "Neuer Chat auf diesem Telefon",
+    "desktopSection": "Auf {{name}}",
+    "deviceSection": "Auf diesem Telefon",
+    "untitled": "Neuer Chat",
+    "messages_one": "{{count}} Nachricht",
+    "messages_other": "{{count}} Nachrichten",
+    "deleteTitle": "Diesen Chat löschen?",
+    "deleteBody": "Er wird auch auf deinem Computer gelöscht."
+  },
+  "chat": {
+    "placeholder": "Nachricht",
+    "send": "Senden",
+    "stop": "Stopp",
+    "attach": "Bild anhängen",
+    "removeAttachment": "{{name}} entfernen",
+    "reasoning": "Gedankengang",
+    "you": "Du",
+    "assistant": "Rorbu",
+    "noLocalModel": "Lade im Tab „Modelle“ ein Modell, um auf diesem Telefon zu chatten.",
+    "tooLarge": "{{name}} ist zu groß zum Senden.",
+    "noVision": "Das aktuelle Modell kann keine Bilder lesen."
+  },
+  "models": {
+    "desktopTitle": "Auf {{name}}",
+    "loaded": "Geladen",
+    "load": "Laden",
+    "loading": "Lädt …",
+    "vision": "Bilder",
+    "context": "{{tokens}} Token Kontext",
+    "noScope": "Dieses Telefon darf die Modelle am Computer nicht verwalten.",
+    "deviceTitle": "Auf diesem Telefon",
+    "deviceIntro": "Kleine Modelle, die ohne Computer auf diesem Telefon laufen. Speicher für ein Modell: {{budget}}.",
+    "catalogEmpty": "In dieser Version sind noch keine Telefon-Modelle hinterlegt.",
+    "download": "Laden ({{size}})",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "deleteModel": "Entfernen",
+    "fit": {
+      "fits": "Passt auf dieses Telefon",
+      "tight": "Knapp – andere Apps schließen",
+      "too_big": "Zu groß für dieses Telefon"
+    },
+    "noSpace": "Nicht genug Speicherplatz: {{need}} nötig, {{free}} frei.",
+    "use": "Auf diesem Telefon nutzen",
+    "inUse": "In Benutzung"
+  },
+  "agent": {
+    "noScope": "Dieses Telefon darf den Code-Agenten nicht sehen.",
+    "idle": "Der Code-Agent läuft gerade nicht.",
+    "status": {
+      "idle": "Bereit",
+      "planning": "Plant",
+      "running": "Arbeitet",
+      "waiting": "Wartet auf dich",
+      "paused": "Pausiert",
+      "done": "Fertig",
+      "error": "Mit Fehler beendet",
+      "cancelled": "Abgebrochen"
+    },
+    "project": "Projekt: {{name}}",
+    "progress": "{{percent}} erledigt",
+    "approvalTitle": "Der Agent bittet um Erlaubnis",
+    "kind": {
+      "command": "Befehl ausführen",
+      "write": "Datei ändern",
+      "read": "Datei lesen"
+    },
+    "approve": "Erlauben",
+    "reject": "Ablehnen",
+    "sent": "Antwort gesendet."
+  },
+  "settings": {
+    "desktop": "Computer",
+    "pairedSince": "Gekoppelt am {{date}}",
+    "address": "Adresse: {{host}}",
+    "disconnect": "Trennen",
+    "disconnectTitle": "Von {{name}} trennen?",
+    "disconnectBody": "Dieses Telefon vergisst den Computer, und der Computer widerruft den Zugriff des Telefons.",
+    "pair": "Mit Computer verbinden",
+    "language": "Sprache",
+    "theme": "Darstellung",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "lang": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "about": "Rorbu {{version}}. Alles bleibt auf deinen Geräten: kein Konto, keine Cloud, kein Tracking.",
+    "disconnectOffline": "{{name}} war nicht erreichbar und führt dieses Telefon deshalb noch. Entferne es dort unter Einstellungen → Telefon."
+  },
+  "notify": {
+    "channel": "Agent-Freigaben",
+    "approvalTitle": "Rorbu: Freigabe nötig"
+  }
+}

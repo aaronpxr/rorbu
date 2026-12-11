@@ -1,0 +1,46 @@
+# Weekly update PRs for npm and for the GitHub Actions the workflows pin by
+# SHA. Grouped so a week is a handful of PRs, not thirty: each group lands or
+# fails together, and CI runs the full platform matrix on it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:17'
+    open-pull-requests-limit: 10
+    groups:
+      # Electron and what builds and packages it move together; a mismatch
+      # between them is the usual way a minor bump breaks packaging.
+      electron:
+        patterns: ['electron', 'electron-builder', 'electron-updater', 'electron-vite', '@electron/*']
+      lint:
+        patterns: ['eslint', '@eslint/*', 'eslint-plugin-*', 'typescript-eslint', 'globals']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom', '@vitejs/plugin-react']
+      build:
+        patterns: ['vite', 'esbuild', 'typescript', '@types/node']
+      # Everything else, patch and minor only; a major gets its own PR.
+      other:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    ignore:
+      # Electron majors are a decision (Node version, Chromium changes, the
+      # fuse list, a support window), not a weekly chore. Patch and minor
+      # releases carry the security fixes and still come in.
+      - dependency-name: electron
+        update-types: ['version-update:semver-major']
+      # @types/node follows the Node major in .nvmrc, not the newest one.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:17'
+    groups:
+      actions:
+        patterns: ['*']

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Only what the hardened runtime has to allow for Electron: V8 compiles
+  JavaScript at runtime, which needs allow-jit.
+
+  Left out on purpose:
+  - disable-library-validation and allow-dyld-environment-variables. Together
+    they let any local process inject a library through DYLD_INSERT_LIBRARIES
+    and inherit the folder access the user gave Rorbu — the same hole the
+    RunAsNode fuse closes. The app ships no native module (the packaged-app
+    smoke test fails if one appears beside the asar), and llama-server runs as
+    its own process, which the app's library validation never applied to.
+  - allow-unsigned-executable-memory: Electron does not need it; allow-jit
+    covers V8.
+  - network.* and files.user-selected.*: these only mean anything inside the
+    App Sandbox, which a directly distributed Rorbu does not use.
+-->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.cs.allow-jit</key><true/>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["RorbuPinnedFetchModule"]
+  },
+  "android": {
+    "modules": ["io.github.aaronpxr.rorbu.pinnedfetch.RorbuPinnedFetchModule"]
+  }
+}

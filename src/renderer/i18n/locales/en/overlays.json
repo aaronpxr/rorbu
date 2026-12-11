@@ -1,0 +1,111 @@
+{
+  "palette": {
+    "label": "Command palette",
+    "placeholder": "Command, chat, file or model…",
+    "results": "Results",
+    "nothing": "Nothing matches “{{query}}”.",
+    "groups": {
+      "actions": "Actions",
+      "goto": "Go to",
+      "chats": "Chats",
+      "models": "Models",
+      "files": "Files"
+    },
+    "newChat": "New chat",
+    "agent": "Message the code agent",
+    "design": "Start a design",
+    "switchModel": "Switch model…",
+    "openProject": "Open a project…",
+    "importModel": "Import a GGUF file…",
+    "unload": "Unload the current model",
+    "onboarding": "Re-run first-time setup",
+    "modelsFolder": "Open the models folder",
+    "toggleSidebar": "Toggle sidebar",
+    "models": "Models",
+    "settings": "Settings",
+    "loadModel": "Load {{name}}"
+  },
+  "hardware": {
+    "title": "Running on this machine",
+    "unified": "Unified memory",
+    "vram": "VRAM",
+    "ram": "System RAM",
+    "cpu": "CPU",
+    "noModel": "No model loaded",
+    "ttft": "{{seconds}} s to first token",
+    "offline": "Offline — nothing uses the network",
+    "online": "Answers are local; only the catalogue goes online",
+    "settings": "Compute settings",
+    "status": {
+      "idle": "idle",
+      "starting": "starting",
+      "loading": "loading",
+      "ready": "ready",
+      "generating": "generating",
+      "stopping": "stopping",
+      "error": "error"
+    }
+  },
+  "picker": {
+    "title": "Switch model",
+    "getMore": "Get more models",
+    "import": "Import a .gguf",
+    "unload": "Unload",
+    "filter": "Filter your models",
+    "nothing": "Nothing matches “{{query}}”.",
+    "empty": "No models installed yet. Open the Models tab to download one, or import a .gguf file you already have.",
+    "emptyExternal": "No models of your own yet. The one loaded right now runs in another app on this machine (below).",
+    "vision": "Vision",
+    "reasons": "Reasons",
+    "measured": "{{value}} tok/s measured",
+    "ctx": "{{value}} ctx",
+    "alsoRunning": "Also running on this machine",
+    "contextLength": "Context length",
+    "contextHint": "Bigger context needs more memory. Applied the next time a model loads."
+  },
+  "onboarding": {
+    "label": "First-time setup",
+    "step": "Step {{step}} of {{total}}",
+    "machine": {
+      "title": "This is your machine",
+      "found": "Rorbu found <strong>{{device}}</strong>. It will run models with {{backend}}. You can change that later in Settings.",
+      "deviceWithVram": "{{model}} with {{vram}}",
+      "cpuLine": "{{cores}} cores · {{ram}} RAM · {{os}}",
+      "ready": "Ready",
+      "runtimeReady": "The inference runtime is installed and ready.",
+      "runtimeNeeded": "Rorbu needs this to run models. About 60–400 MB depending on the backend.",
+      "progress": "{{phase}}… {{progress}}",
+      "installing": "Installing",
+      "install": "Install",
+      "continue": "Continue",
+      "promise": "Detection runs locally."
+    },
+    "models": {
+      "title": "Pick your first model",
+      "lede": "These run well on <strong>{{device}}</strong> — you can add more later.",
+      "fits": "Fits",
+      "tight": "Tight",
+      "noCatalogue": "No catalogue right now",
+      "noCatalogueHint": "Hugging Face is unreachable. You can import a .gguf file from the Models tab instead.",
+      "download_one": "Download {{count}} & continue",
+      "download_other": "Download {{count}} & continue",
+      "continue": "Continue",
+      "skip": "Skip — I’ll pick later",
+      "promise": "Nothing is uploaded. Ever."
+    },
+    "defaults": {
+      "title": "Your defaults",
+      "lede": "Everything here stays on this machine unless you say otherwise.",
+      "offline": "Offline mode",
+      "offlineHint": "Answers are always generated here. This also blocks the model catalogue and downloads.",
+      "commands": "Let the agent run commands",
+      "commandsHint": "Ask first is the safe middle ground — you approve each one.",
+      "warm": "Keep the model warm",
+      "warmHint": "Faster first token, a little more idle heat.",
+      "start": "Start using Rorbu",
+      "back": "Back"
+    },
+    "couldNotStart": "Could not start {{name}}",
+    "installFailed": "Runtime install failed"
+  }
+}

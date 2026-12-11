@@ -1,0 +1,266 @@
+name: Release
+
+# A tag v<version> builds every platform, signs what it has the secrets for,
+# checks the result and leaves a draft release. Publishing the draft is a
+# person's decision, not this workflow's.
+#
+# Signing is optional per platform. Without the secrets below, that platform
+# is built unsigned — still useful to test, never to hand out:
+#
+#   macOS (Developer ID Application + notarisation with an App Store Connect
+#   API key; see README → Signing):
+#     secrets  MAC_CERT_P12_BASE64, MAC_CERT_PASSWORD,
+#              APPLE_API_KEY_P8, APPLE_API_KEY_ID, APPLE_API_ISSUER
+#   Windows (Azure Artifact Signing, formerly Trusted Signing):
+#     secrets  AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET
+#     vars     AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT,
+#              AZURE_CERT_PROFILE, WIN_PUBLISHER_NAME
+on:
+  push:
+    tags: ['v*']
+  # A dry run: everything but the release itself.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Tag, version and changelog agree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        name: Read the version
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: The tag names that version
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match package.json version $VERSION"
+            exit 1
+          fi
+      - name: CHANGELOG.md has an entry for it
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if ! grep -q "^## \[$VERSION\]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no '## [$VERSION]' section"
+            exit 1
+          fi
+
+  build:
+    name: Build (${{ matrix.name }})
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Both architectures from one runner each: nothing native is packed
+          # (R9), so a cross-arch build carries no wrong binary.
+          - name: macOS
+            os: macos-15
+            args: --mac
+          - name: Windows
+            os: windows-2025
+            args: --win
+          - name: Linux
+            os: ubuntu-24.04
+            args: --linux
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      HAS_MAC_SIGNING: ${{ secrets.MAC_CERT_P12_BASE64 != '' }}
+      HAS_MAC_NOTARY: ${{ secrets.APPLE_API_KEY_P8 != '' }}
+      HAS_WIN_SIGNING: ${{ secrets.AZURE_CLIENT_SECRET != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          # No dependency cache for a release: a poisoned cache entry from
+          # any branch would otherwise end up in a signed build. setup-node
+          # caches on its own once package.json names npm as packageManager.
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: rpmbuild for the .rpm target
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+
+      - name: macOS signing and notarisation credentials
+        if: runner.os == 'macOS' && env.HAS_MAC_SIGNING == 'true'
+        shell: bash
+        env:
+          MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          # electron-builder imports the certificate into a temporary keychain
+          # from CSC_LINK; the API key has to be a file on disk for notarytool.
+          echo "CSC_LINK=$MAC_CERT_P12_BASE64" >> "$GITHUB_ENV"
+          echo "CSC_KEY_PASSWORD=$MAC_CERT_PASSWORD" >> "$GITHUB_ENV"
+          if [ "$HAS_MAC_NOTARY" = "true" ]; then
+            key="$RUNNER_TEMP/AuthKey_$APPLE_API_KEY_ID.p8"
+            printf '%s' "$APPLE_API_KEY_P8" > "$key"
+            {
+              echo "APPLE_API_KEY=$key"
+              echo "APPLE_API_KEY_ID=$APPLE_API_KEY_ID"
+              echo "APPLE_API_ISSUER=$APPLE_API_ISSUER"
+            } >> "$GITHUB_ENV"
+          fi
+
+      - name: Package
+        shell: bash
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ vars.AZURE_CERT_PROFILE }}
+          WIN_PUBLISHER_NAME: ${{ vars.WIN_PUBLISHER_NAME }}
+          ARGS: ${{ matrix.args }}
+        run: |
+          extra=()
+          if [ "$RUNNER_OS" = "macOS" ] && [ "$HAS_MAC_SIGNING" != "true" ]; then
+            # Never sign with whatever identity happens to be in a keychain.
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+            echo "::warning::macOS build is unsigned: no MAC_CERT_P12_BASE64 secret"
+          fi
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            if [ "$HAS_WIN_SIGNING" = "true" ]; then
+              extra+=(
+                "-c.win.azureSignOptions.endpoint=$AZURE_SIGNING_ENDPOINT"
+                "-c.win.azureSignOptions.codeSigningAccountName=$AZURE_SIGNING_ACCOUNT"
+                "-c.win.azureSignOptions.certificateProfileName=$AZURE_CERT_PROFILE"
+                "-c.win.azureSignOptions.publisherName=$WIN_PUBLISHER_NAME"
+              )
+            else
+              echo "::warning::Windows build is unsigned: no AZURE_CLIENT_SECRET secret"
+            fi
+          fi
+          # The update feed stays off (publish: null): see README → Publishing
+          # updates for what has to be true before it is switched on.
+          npx electron-builder $ARGS --publish never "${extra[@]}"
+
+      - name: Check the macOS signature and notarisation
+        if: runner.os == 'macOS' && env.HAS_MAC_SIGNING == 'true'
+        run: |
+          for app in release/"$VERSION"/mac*/Rorbu.app; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+            if [ "$HAS_MAC_NOTARY" = "true" ]; then
+              spctl --assess --type execute --verbose=2 "$app"
+              xcrun stapler validate "$app"
+            fi
+          done
+      - name: Check the Windows signatures
+        if: runner.os == 'Windows' && env.HAS_WIN_SIGNING == 'true'
+        shell: pwsh
+        run: |
+          $bad = Get-ChildItem "release/$env:VERSION/*.exe", "release/$env:VERSION/win-*unpacked/Rorbu.exe" |
+            Get-AuthenticodeSignature | Where-Object Status -ne 'Valid'
+          if ($bad) { $bad | Format-List; exit 1 }
+
+      # The packaged app for this runner's architecture has to start, with the
+      # fuses and the asar as electron-builder.yml asks.
+      - if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Smoke test
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run --auto-servernum npm run smoke -- "release/$VERSION"
+          else
+            npm run smoke -- "release/$VERSION"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rorbu-${{ runner.os }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            release/${{ env.VERSION }}/*.dmg
+            release/${{ env.VERSION }}/*.zip
+            release/${{ env.VERSION }}/*.exe
+            release/${{ env.VERSION }}/*.AppImage
+            release/${{ env.VERSION }}/*.deb
+            release/${{ env.VERSION }}/*.rpm
+            release/${{ env.VERSION }}/*.blockmap
+
+  release:
+    name: Draft release
+    needs: [verify, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      # Creating the draft release.
+      contents: write
+      # Build provenance: a signed statement of which workflow run built which file.
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      # The whole tree, dev dependencies included: the renderer's libraries are
+      # devDependencies because Vite bundles them, and they ship all the same.
+      - name: SBOM
+        run: npm sbom --sbom-format cyclonedx --package-lock-only > "dist/rorbu-$VERSION.cdx.json"
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum -- * > SHA256SUMS
+      # Attestations on a private repository need GitHub Enterprise Cloud; on a
+      # public one they are free. Skipped rather than failing until then.
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft --verify-tag \
+            --title "Rorbu $VERSION" \
+            --notes-file notes.md

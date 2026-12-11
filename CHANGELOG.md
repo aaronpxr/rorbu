@@ -1,0 +1,63 @@
+# Changelog
+
+What changed for people who use Rorbu, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[Semantic Versioning](https://semver.org/). The release workflow refuses a tag whose
+version has no section here, and uses the section as the release notes.
+
+## [0.9.3] – not yet released
+
+The release that came out of a review of the whole code base in October 2026; the
+IDs in brackets name the findings of that review.
+
+### Security
+
+- The code agent's allow list no longer lets a listed program run anything it is told
+  to: `rg --pre`, `rg --hostname-bin`, `git diff --output` and friends ask first (A4).
+- Commands are read the way the shell reads them — quotes, escapes, `sudo`/`env`, and
+  commands inside `sh -c`, `cmd /c`, `find -exec` and `xargs` — before any rule applies.
+  Recursive deletes, disk wipes and download-then-run are blocked on Windows too, and
+  the deny list matches whole words (A5, A6, H2–H4, M2).
+- More credential files count as secrets: `.git-credentials`, shell histories, `.kube`,
+  Docker config, `*.tfvars` and others (M1).
+- The packaged app can no longer be run as plain Node, take `NODE_OPTIONS` or `--inspect`,
+  load code from outside its signed archive, or accept a remote debugger (R2).
+- Dependencies without known advisories, Electron 44.10.0 among them (R1).
+- macOS: the app asks the system for nothing beyond what Electron needs; the entitlements
+  that let other processes inject libraries are gone (L15).
+- A link inside a project that points out of it no longer opens what is behind it in the
+  file preview; the project views resolve links the way the code agent already did (L3).
+
+### Fixed
+
+- Skipping the setup no longer starts a multi-gigabyte download (U1).
+- The allow list, deny list and stop strings can be typed into again (U2); dialogs no
+  longer steal focus while you type (U3); Esc stops a reply only in the chat (U5).
+- Number fields keep only whole numbers in range (M7).
+- A second reply in the same chat replaces the first cleanly, and a stopped reply no
+  longer leaves two user messages in a row (C1, C2).
+- A full disk no longer freezes the app or keeps it from quitting, and downloads stop
+  with an error instead of hanging (P1, P2).
+- Opening Rorbu again after closing its window brings a window back (P6).
+- PDFs are read up to 50 MB and 300 pages (M4).
+- A tool error no longer ends the agent's run; the model sees it and corrects course (A1).
+- A project index built twice in quick succession, with nothing changed in between, no
+  longer reads as missing afterwards. Where file times are coarse, the second build looked
+  just like the first, so Rorbu kept the first, whose files the second had already deleted.
+
+### Changed
+
+- The app is 45–75 MB smaller, depending on the platform: the PDF reader's rendering parts and
+  native canvas library are no longer shipped; text extraction is unchanged (R9).
+- New application ID `io.github.aaronpxr.rorbu` (R18).
+- Windows: one installer and one portable exe per architecture, with names that say which
+  is which; portable builds for ARM too. The desktop shortcut is created on install only,
+  not again on every update (R7, P18).
+- Linux: the AppImage keeps Chromium's sandbox wherever the system allows it (7.3).
+
+### For contributors
+
+- CI tests on macOS, Windows and Linux, including Windows and Linux on ARM, and starts
+  the packaged app on each (R3). Node 24 (R6). A nightly job checks llama.cpp's live
+  release assets and installs a real runtime on every platform (R5).
+- Tags `v*` build, sign (when the secrets are there) and draft a release (R4).

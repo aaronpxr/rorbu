@@ -1,0 +1,23 @@
+{
+  // The core on its own, without Node's types: `Buffer`, `process` or a
+  // `NodeJS.Timeout` here is a type error rather than something the phone app
+  // finds at run time. DOM stands in for the web platform globals that Node,
+  // Electron and React Native all have (fetch, AbortSignal, TextDecoder,
+  // timers); the browser-only ones (window, document, …) are refused by ESLint.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*"]
+}

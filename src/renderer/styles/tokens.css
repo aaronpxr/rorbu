@@ -1,0 +1,286 @@
+/* Design tokens lifted straight from the Rorbu artboard.
+
+   Dark is the artboard; light is its counterpart, picked by `data-theme` on
+   <html> (Appearance → Theme, following the OS by default). Both palettes are
+   held to WCAG AA by the self-test: text tokens at 4.5:1 against every
+   background they sit on, field borders at 3:1. The dark muted tones used to
+   sit at 2.3–4.1:1 and input borders at 1.24:1.
+
+   `color-scheme` is what makes the native parts — scrollbar corners, resize
+   grips, the <select> popup, date pickers — follow along instead of staying
+   white in a dark window. */
+:root {
+  color-scheme: dark;
+
+  --bg: #161826;
+  --panel: #1b1d2b;
+  --surface: #232532;
+  /* Was used five times and defined nowhere, so those surfaces fell back to
+     transparent and text sat straight on whatever was behind it. */
+  --surface-2: #2a2c3a;
+  --border: #292b31;
+  --border-strong: #3f424d;
+  /* Fields need 3:1 against what is around them to be found at all. */
+  --border-input: #6a6f7f;
+
+  --accent-surface: #2a2541;
+  --accent-border: #5b5095;
+  --accent: #9184d9;
+  --accent-text: #b7abfd;
+  --accent-bright: #d4cdfe;
+  --accent-mid: #9186ca;
+  --accent-alt: #978ae0;
+  --accent-dim: #9188c4;
+  --accent-string: #aaa1db;
+
+  --text: #e9e9ed;
+  --text-2: #cfd3e5;
+  --muted: #9397ab;
+  --muted-2: #8d90a0;
+  --dim: #8d91a1;
+
+  --danger: #d98484;
+  --danger-strong: #a33d3d;
+  --on-danger: #ffffff;
+  --danger-border: #6d4747;
+  --danger-surface: rgba(109, 71, 71, 0.25);
+  --danger-text: #d5b3b3;
+  --warn: #d9c184;
+  --ok: #84d9a4;
+  --ok-glow: rgba(132, 217, 164, 0.5);
+
+  --scrim: rgba(11, 12, 20, 0.62);
+  --scrim-soft: rgba(11, 12, 20, 0.55);
+  --scrim-strong: rgba(11, 12, 20, 0.68);
+
+  /* 2.8px base, exactly as the artboard spaces things. */
+  --s1: 2.8px;
+  --s2: 5.6px;
+  --s3: 8.4px;
+  --s4: 11.2px;
+  --s5: 16.8px;
+  --s6: 22.4px;
+  --s7: 33.6px;
+  --s8: 44.8px;
+
+  --r-sm: 5px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-2xl: 12px;
+
+  --rail-w: 56px;
+  --sidebar-w: 238px;
+  --titlebar-h: 38px;
+  --topbar-h: 42px;
+  --statusbar-h: 24px;
+
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-step: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --glow: 0 0 18px rgba(145, 132, 217, 0.22);
+  --glow-faint: rgba(145, 132, 217, 0.12);
+}
+
+/* The accent family here is the default accent's; lib/accent.ts recomputes it
+   for any other accent, per theme, and sets it inline on <html>. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f7f7fa;
+  --panel: #eef0f5;
+  --surface: #ffffff;
+  --surface-2: #e6e8ef;
+  --border: #dcdee6;
+  --border-strong: #c3c6d2;
+  --border-input: #82879a;
+
+  --accent-surface: #ebe8f7;
+  --accent-border: #a8a1ce;
+  --accent: #7b6cd0;
+  --accent-text: #4f3ead;
+  --accent-bright: #3e3087;
+  --accent-mid: #6354b5;
+  --accent-alt: #5240b5;
+  --accent-dim: #6c60ae;
+  --accent-string: #483b91;
+
+  --text: #191b28;
+  --text-2: #33374a;
+  --muted: #4c5165;
+  --muted-2: #5a5f73;
+  --dim: #62677b;
+
+  --danger: #b23434;
+  --danger-strong: #b23434;
+  --on-danger: #ffffff;
+  --danger-border: #d9a3a3;
+  --danger-surface: #fbe9e9;
+  --danger-text: #8f2727;
+  --warn: #80620f;
+  --ok: #25764a;
+  --ok-glow: rgba(37, 118, 74, 0.35);
+
+  --scrim: rgba(30, 32, 48, 0.32);
+  --scrim-soft: rgba(30, 32, 48, 0.28);
+  --scrim-strong: rgba(30, 32, 48, 0.4);
+
+  --shadow-sm: 0 6px 18px rgba(20, 22, 40, 0.12);
+  --shadow-md: 0 16px 40px rgba(20, 22, 40, 0.18);
+  --shadow-step: 0 6px 18px rgba(20, 22, 40, 0.1);
+  --glow: 0 0 14px rgba(123, 108, 208, 0.18);
+  --glow-faint: rgba(123, 108, 208, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+/* Headings mark the structure for assistive technology (U26); how big each
+   one looks is up to its own class, so they start from nothing. */
+:where(h1, h2, h3, h4) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-bright);
+}
+
+::selection {
+  background: var(--accent-surface);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-input);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -420px 0;
+  }
+  100% {
+    background-position: 420px 0;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* The switch in Appearance is an override, not the only input: a machine that
+   already asks for reduced motion should get it without being asked twice. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  }
+}
+
+/* Every `outline: none` in the stylesheet is there to kill the default ring on
+   click. Keyboard focus still has to be visible, and :focus-visible only fires
+   for keyboard traversal — so this restores the ring exactly where it matters
+   without bringing it back on mouse clicks. */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Headings and panels that take focus from code (a new onboarding step, the
+   workspace after "skip to content") are not controls; a ring there reads as
+   something to press. */
+[tabindex='-1']:focus {
+  outline: none;
+}

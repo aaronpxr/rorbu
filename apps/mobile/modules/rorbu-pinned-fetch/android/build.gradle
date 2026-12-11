@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'io.github.aaronpxr.rorbu.pinnedfetch'
+version = '1.0.0'
+
+android {
+  namespace "io.github.aaronpxr.rorbu.pinnedfetch"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // OkHttp comes with React Native (react-android declares it as `api`), so
+  // the module uses the same copy the app already ships instead of a second one.
+  implementation 'com.facebook.react:react-android'
+}

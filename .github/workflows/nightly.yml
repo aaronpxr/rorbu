@@ -1,0 +1,107 @@
+name: Nightly
+
+# What can break without a commit: llama.cpp renames or drops a release asset,
+# a runtime stops installing on one platform, a dependency gets an advisory.
+# The old nightly re-ran the self-test, whose asset tests read a frozen listing
+# and could never notice any of that.
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+jobs:
+  assets:
+    name: llama.cpp release assets, live
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        env:
+          # Only the matcher runs here; Electron itself is not needed.
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      # Every host × backend pair of the self-test's matrix against the real
+      # listing, through the app's own buildReleases() and pickRelease().
+      - run: node scripts/run-assets-live.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # Advisories are published without anyone touching this repository.
+      # Without --omit=dev: see ci.yml.
+      - run: npm audit --audit-level=high
+
+  runtime:
+    name: Real runtime install (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    env:
+      XVFB: ${{ startsWith(matrix.os, 'ubuntu') && 'xvfb-run --auto-servernum' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # The end-to-end run, plus downloading the llama.cpp build the app
+      # recommends for this runner, unpacking it and finding it installed.
+      - run: ${{ env.XVFB }} npm run e2e
+        env:
+          RORBU_E2E_RUNTIME: '1'
+          GITHUB_TOKEN: ${{ github.token }}
+
+  # One open issue for a broken nightly, with a comment per failing night,
+  # rather than a fresh issue every morning.
+  report:
+    name: Report a failure
+    needs: [assets, audit, runtime]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Nightly check failed"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body "Failed again: $RUN"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" \
+              --body "The nightly run failed: $RUN. It checks llama.cpp's live release assets, a real runtime install on macOS, Windows and Linux, and npm audit."
+          fi

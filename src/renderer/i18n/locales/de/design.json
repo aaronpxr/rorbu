@@ -1,0 +1,112 @@
+{
+  "toast": {
+    "failed": "Der Design-Agent ist gescheitert"
+  },
+  "preview": {
+    "title": "Design-Vorschau"
+  },
+  "code": {
+    "emptyTitle": "Noch keine Komponenten-Dateien",
+    "emptyBody": "Der Design-Agent schreibt React-Komponenten zur Vorschau dazu. Bitte um eine Änderung, dann erscheinen sie hier.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "files": "Dateien"
+  },
+  "composer": {
+    "attachFailed": "Das konnte nicht angehängt werden",
+    "imagesOnly": "Referenzen müssen Bilder sein",
+    "imagesOnlyBody": "Wähl ein PNG, JPEG oder WebP.",
+    "blind": "Dieses Modell kann keine Bilder sehen",
+    "blindBody": "Lade ein Modell mit Bildverständnis oder beschreib den Look in Worten.",
+    "remove": "{{name}} entfernen",
+    "placeholder": "Beschreib eine Änderung…",
+    "field": "Änderung am Design",
+    "reference": "Referenzbild anhängen",
+    "referenceBlind": "Referenzbild anhängen – braucht ein Modell mit Bildverständnis",
+    "referenceButton": "Referenz",
+    "referenceCount": "Referenz {{count}}",
+    "tokensHint": "Ein Token-Blatt anfordern",
+    "tokens": "Tokens",
+    "tokensPrompt": "Zieh die Farben, die Schriftgrößen und die Abstände in eine tokens.css heraus.",
+    "stop": "Stopp",
+    "send": "Senden"
+  },
+  "remove": {
+    "title": "„{{name}}“ löschen?",
+    "body": "Das Design und seine gesamte Versionsgeschichte werden entfernt.",
+    "versions_one": "{{count}} Version",
+    "versions_other": "{{count}} Versionen",
+    "messages_one": "{{count}} Nachricht",
+    "messages_other": "{{count}} Nachrichten",
+    "confirm": "Löschen"
+  },
+  "side": {
+    "label": "Gespräch zum Design",
+    "none": "Noch kein Design",
+    "nameField": "Name des Designs",
+    "rename": "Umbenennen",
+    "history": "Versionsgeschichte",
+    "delete": "Dieses Design löschen",
+    "new": "Neues Design"
+  },
+  "turn": {
+    "you": "Du",
+    "rorbu": "Rorbu",
+    "rorbuVersion": "Rorbu · v{{version}}",
+    "backTo": "Zurück zu v{{version}}",
+    "revert": "Auf v{{version}} zurücksetzen"
+  },
+  "intro": "Beschreib, was entstehen soll. Rorbu schreibt eine funktionierende Seite und die React-Komponenten dahinter.",
+  "examples": {
+    "pricing": "Eine Preisseite mit drei Stufen, dunkel, ohne Verläufe. Die mittlere Stufe hervorgehoben.",
+    "settings": "Ein Einstellungsbildschirm mit gruppierten Zeilen und Schaltern.",
+    "hero": "Ein Landing-Hero für eine Notiz-App, die lokal zuerst arbeitet."
+  },
+  "working": {
+    "reading": "Der Agent liest den Auftrag…",
+    "progress": "{{phase}} · {{tokens}} Tokens"
+  },
+  "progress": {
+    "plan": "Plan",
+    "components": "Komponenten",
+    "pageDone": "Seite fertig",
+    "page": "Seite",
+    "pageSections_one": "Seite · {{count}} Abschnitt",
+    "pageSections_other": "Seite · {{count}} Abschnitte",
+    "changesPlanned_one": "{{count}} Änderung geplant",
+    "changesPlanned_other": "{{count}} Änderungen geplant",
+    "sectionsPlanned_one": "{{count}} Abschnitt geplant",
+    "sectionsPlanned_other": "{{count}} Abschnitte geplant",
+    "edits": "Änderungen",
+    "editsDone_one": "{{count}} Änderung",
+    "editsDone_other": "{{count}} Änderungen"
+  },
+  "top": {
+    "view": "Ansicht",
+    "preview": "Vorschau",
+    "code": "Code",
+    "viewport": {
+      "desktop": "Desktop",
+      "tablet": "Tablet",
+      "mobile": "Smartphone"
+    },
+    "export": "Exportieren",
+    "exportHint": "Seite und Komponenten exportieren",
+    "exportPageOnly": "Nur die Seite – es gibt noch keine Komponenten",
+    "exportFailed": "Export fehlgeschlagen",
+    "exported_one": "{{count}} Datei exportiert",
+    "exported_other": "{{count}} Dateien exportiert"
+  },
+  "empty": {
+    "title": "Gestalte etwas",
+    "body": "Rorbu baut eine echte Seite, durch die du klicken kannst, und gibt dir dann die Komponenten dazu. Alles erzeugt das Modell auf diesem Rechner.",
+    "new": "Neues Design"
+  },
+  "history": {
+    "title": "Versionsgeschichte",
+    "files_one": "{{count}} Datei",
+    "files_other": "{{count}} Dateien",
+    "others": "Andere Designs",
+    "delete": "Löschen"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "delete": "Delete",
+    "close": "Close",
+    "error": "Something went wrong: {{message}}"
+  },
+  "tabs": {
+    "chats": "Chats",
+    "models": "Models",
+    "agent": "Agent",
+    "settings": "Settings"
+  },
+  "link": {
+    "none": "Not connected to a computer",
+    "searching": "Looking for {{name}}…",
+    "open": "Connected to {{name}}",
+    "reconnecting": "Connection lost, reconnecting…",
+    "offline": "{{name}} is not reachable. Is it awake and on the same network?",
+    "unauthorized": "{{name}} has removed this phone. Pair again to continue.",
+    "pin_mismatch": "The computer at this address presented a different certificate. Pair again if you reinstalled Rorbu there."
+  },
+  "pair": {
+    "title": "Connect to your computer",
+    "intro": "On your computer, open Rorbu → Settings → Phone and scan the code shown there.",
+    "permissionNeeded": "Rorbu needs the camera to read the pairing code.",
+    "grantCamera": "Allow camera",
+    "pasteLabel": "Or paste the pairing code",
+    "pastePlaceholder": "Pairing code (JSON)",
+    "pasteSubmit": "Connect",
+    "pairing": "Connecting to {{name}}…",
+    "problem": {
+      "not_rorbu": "That is not a Rorbu pairing code.",
+      "version": "This code is from a different version of Rorbu. Update both apps.",
+      "expired": "This code has expired. Show a new one on your computer.",
+      "invalid": "This pairing code is damaged. Show a new one on your computer."
+    },
+    "failure": {
+      "unreachable": "Could not reach your computer. Make sure both are on the same network and the computer is awake.",
+      "pin_mismatch": "A different device answered at that address. Pairing was stopped to keep your data safe.",
+      "refused": "Your computer refused: {{message}}"
+    }
+  },
+  "chats": {
+    "empty": "No chats yet.",
+    "notPaired": "Connect to Rorbu on your computer to use its models and chats, or download a small model to chat on this phone.",
+    "connect": "Connect to computer",
+    "newDesktop": "New chat on computer",
+    "newDevice": "New chat on this phone",
+    "desktopSection": "On {{name}}",
+    "deviceSection": "On this phone",
+    "untitled": "New chat",
+    "messages_one": "{{count}} message",
+    "messages_other": "{{count}} messages",
+    "deleteTitle": "Delete this chat?",
+    "deleteBody": "It is deleted on your computer too."
+  },
+  "chat": {
+    "placeholder": "Message",
+    "send": "Send",
+    "stop": "Stop",
+    "attach": "Attach image",
+    "removeAttachment": "Remove {{name}}",
+    "reasoning": "Reasoning",
+    "you": "You",
+    "assistant": "Rorbu",
+    "noLocalModel": "Load a model in the Models tab to chat on this phone.",
+    "tooLarge": "{{name}} is too large to send.",
+    "noVision": "The current model cannot read images."
+  },
+  "models": {
+    "desktopTitle": "On {{name}}",
+    "loaded": "Loaded",
+    "load": "Load",
+    "loading": "Loading…",
+    "vision": "Images",
+    "context": "{{tokens}} tokens context",
+    "noScope": "This phone may not manage models on the computer.",
+    "deviceTitle": "On this phone",
+    "deviceIntro": "Small models that run on this phone without a computer. Memory available for a model: {{budget}}.",
+    "catalogEmpty": "No phone models are listed in this build yet.",
+    "download": "Download {{size}}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "deleteModel": "Remove",
+    "fit": {
+      "fits": "Fits this phone",
+      "tight": "Tight fit; close other apps",
+      "too_big": "Too large for this phone"
+    },
+    "noSpace": "Not enough free space: {{need}} needed, {{free}} free.",
+    "use": "Use on this phone",
+    "inUse": "In use"
+  },
+  "agent": {
+    "noScope": "This phone may not see the code agent.",
+    "idle": "The code agent is not running.",
+    "status": {
+      "idle": "Idle",
+      "planning": "Planning",
+      "running": "Working",
+      "waiting": "Waiting for you",
+      "paused": "Paused",
+      "done": "Done",
+      "error": "Stopped with an error",
+      "cancelled": "Cancelled"
+    },
+    "project": "Project: {{name}}",
+    "progress": "{{percent}} done",
+    "approvalTitle": "The agent asks for permission",
+    "kind": {
+      "command": "Run a command",
+      "write": "Change a file",
+      "read": "Read a file"
+    },
+    "approve": "Allow",
+    "reject": "Deny",
+    "sent": "Answer sent."
+  },
+  "settings": {
+    "desktop": "Computer",
+    "pairedSince": "Paired {{date}}",
+    "address": "Address: {{host}}",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect from {{name}}?",
+    "disconnectBody": "This phone forgets the computer, and the computer revokes the phone's access.",
+    "pair": "Connect to computer",
+    "language": "Language",
+    "theme": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "lang": {
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "about": "Rorbu {{version}}. Everything stays on your devices: no account, no cloud, no tracking.",
+    "disconnectOffline": "{{name}} could not be reached, so it still lists this phone. Remove it there under Settings → Phone."
+  },
+  "notify": {
+    "channel": "Agent approvals",
+    "approvalTitle": "Rorbu: approval needed"
+  }
+}

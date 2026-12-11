@@ -1,0 +1,17 @@
+node_modules/
+out/
+dist/
+release/
+.DS_Store
+*.log
+.design/
+.vite/
+*.tsbuildinfo
+.e2e-entry.mjs
+
+# Local only, never part of the repository
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+docs/checkup-*.md
+rechtliches/

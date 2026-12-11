@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+web-build/
+# `expo prebuild` output: generated from app.json and the config plugins.
+/ios/
+/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+npm-debug.*
+.metro-health-check*

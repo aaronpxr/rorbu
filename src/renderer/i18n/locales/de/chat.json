@@ -1,0 +1,126 @@
+{
+  "groups": {
+    "pinned": "Angeheftet",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "week": "Diese Woche",
+    "month": "Diesen Monat",
+    "older": "Älter"
+  },
+  "row": {
+    "writing": "schreibt…",
+    "noModel": "kein Modell",
+    "messages_one": "{{count}} Nachricht",
+    "messages_other": "{{count}} Nachrichten",
+    "files_one": "{{count}} Datei",
+    "files_other": "{{count}} Dateien",
+    "pin": "Anheften",
+    "unpin": "Nicht mehr anheften",
+    "rename": "Umbenennen",
+    "archive": "Archivieren",
+    "unarchive": "Aus dem Archiv holen",
+    "delete": "Löschen",
+    "renameField": "Titel des Chats"
+  },
+  "delete": {
+    "title": "Chat löschen?",
+    "body": "„{{title}}“ wird endgültig gelöscht.",
+    "messages_one": "{{count}} Nachricht",
+    "messages_other": "{{count}} Nachrichten",
+    "attachments_one": "{{count}} Anhang – die Kopie wird mitgelöscht",
+    "attachments_other": "{{count}} Anhänge – die Kopien werden mitgelöscht",
+    "confirm": "Löschen"
+  },
+  "sidebar": {
+    "label": "Chats",
+    "newChat": "Neuer Chat",
+    "search": "Chats durchsuchen",
+    "clearSearch": "Suche leeren",
+    "nothing": "Nichts passt zu „{{query}}“.",
+    "nothingArchived": "Nichts archiviert.",
+    "empty": "Noch keine Chats. Frag einfach unten los.",
+    "back": "Zurück zu den Chats",
+    "archived": "Archiv",
+    "archivedCount": "Archiv ({{count}})"
+  },
+  "reasoning": {
+    "thinking": "Denkt nach…",
+    "done": "Gedankengang"
+  },
+  "message": {
+    "copied": "Kopiert",
+    "copy": "Kopieren",
+    "regenerate": "Neu erzeugen",
+    "edit": "Bearbeiten und neu erzeugen",
+    "stats": "{{tokens}} tok · {{speed}} tok/s · {{ttft}} s",
+    "pages": "{{count}} S.",
+    "cutOff": "Abgeschnitten",
+    "cutOffHint": "Die Antwort hat das Token-Limit erreicht und bricht mittendrin ab. Erhöhe Max. Antwort-Tokens unter Einstellungen → Inferenz-Standards oder bitte das Modell, weiterzuschreiben.",
+    "trimmed_one": "{{count}} ältere Nachricht weggelassen",
+    "trimmed_other": "{{count}} ältere Nachrichten weggelassen",
+    "trimmedHint": "Das Kontextfenster war voll, deshalb gingen die ältesten Nachrichten nicht mit dieser Frage an das Modell, und die Antwort kennt sie nicht. Starte einen neuen Chat oder erhöhe die Kontextlänge unter Einstellungen → Inferenz-Standards."
+  },
+  "edit": {
+    "note": "Alles danach wird neu erzeugt.",
+    "cancel": "Abbrechen",
+    "send": "Senden",
+    "field": "Deine Nachricht"
+  },
+  "tuning": {
+    "title": "Nur für diesen Chat",
+    "reset": "Auf Voreinstellung zurück",
+    "close": "Schließen",
+    "temperature": "Temperatur",
+    "topP": "Top P",
+    "maxTokens": "Max. Tokens",
+    "note": "Die Voreinstellungen unter Einstellungen → Inferenz-Standards bleiben unberührt.",
+    "buttonActive": "Nur für diesen Chat – klicken zum Ändern",
+    "button": "Sampling nur für diesen Chat setzen, ohne die Voreinstellung zu ändern",
+    "temp": "Temp. {{value}}"
+  },
+  "composer": {
+    "drop": "Zum Anhängen loslassen",
+    "tokens": "{{value}} tok",
+    "remove": "{{name}} entfernen",
+    "replying": "Rorbu antwortet…",
+    "placeholder": "Antworte Rorbu…",
+    "field": "Nachricht",
+    "attach": "Anhängen",
+    "stop": "Stopp",
+    "send": "Senden",
+    "context": "Belegter Kontext: {{used}} von {{total}} Tokens"
+  },
+  "view": {
+    "newChat": "Neuer Chat",
+    "export": "Als Markdown exportieren",
+    "exported": "Exportiert",
+    "emptyTitle": "Frag Rorbu, was du willst",
+    "emptyBody": "Alles läuft auf dem Modell, das auf diesem Rechner geladen ist. Eine angehängte Datei geht direkt in den Prompt – hochgeladen wird nichts.",
+    "noModelsTitle": "Noch keine Modelle installiert",
+    "noModelsBody": "Lade ein Modell herunter, und Rorbu arbeitet komplett offline. Im Tab „Modelle“ stehen Vorschläge, die zu deiner Hardware passen.",
+    "browse": "Modelle ansehen",
+    "messages": "Nachrichten",
+    "older_one": "{{count}} ältere Nachricht anzeigen",
+    "older_other": "{{count}} ältere Nachrichten anzeigen"
+  },
+  "menu": {
+    "rename": "Umbenennen",
+    "pin": "Anheften",
+    "unpin": "Nicht mehr anheften",
+    "archive": "Archivieren",
+    "unarchive": "Aus dem Archiv holen",
+    "delete": "Löschen…",
+    "deleteKey": "Entf",
+    "copy": "Nachricht kopieren",
+    "regenerate": "Neu erzeugen",
+    "edit": "Bearbeiten und neu erzeugen"
+  },
+  "toast": {
+    "generationFailed": "Die Antwort konnte nicht erzeugt werden",
+    "generationFailedIn": "Die Antwort in „{{title}}“ konnte nicht erzeugt werden",
+    "aChat": "einem Chat",
+    "startFailed": "Der Chat konnte nicht angelegt werden",
+    "sendFailed": "Das konnte nicht gesendet werden",
+    "attachFailed": "Das konnte nicht angehängt werden"
+  }
+}

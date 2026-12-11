@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  # Each pull request is tested by a run of its own, and main again after each
+  # merge. Rules for main may require these jobs by name, and GitHub counts a
+  # job skipped by an `if:` as passed. So no job skips itself on a pull
+  # request: one that leaned on the branch's push run instead could show a
+  # green "skipped" over a red result.
+  push:
+    branches: [main]
+  pull_request:
+# The scheduled checks — llama.cpp's live release assets, a real runtime
+# install per platform, npm audit — live in nightly.yml.
+
+# Nothing here writes to the repository. A token that can only read is one a
+# compromised dependency or action cannot push with.
+permissions:
+  contents: read
+
+# A new push to the same branch makes the run for the previous one worthless.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck and audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/electron
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      # Without --omit=dev on purpose: the renderer's libraries (dompurify,
+      # marked, react) are devDependencies because Vite bundles them, so an
+      # audit of production dependencies alone never sees them — that is how a
+      # critical dompurify advisory went unnoticed.
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      # Includes the shared core on its own, without Node's typings: what the
+      # phone app would only find at run time is a type error there.
+      - run: npm run typecheck
+
+  # The phone app (apps/mobile) has its own package and lockfile. No device
+  # or simulator here: lint, typecheck and the unit tests of its logic —
+  # pairing, the client, the event stream — which run in plain Node.
+  mobile:
+    name: Mobile app (lint, typecheck, unit tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  # Every platform Rorbu ships for. The macOS sandbox, the Windows command
+  # rules, taskkill, cmd.exe, .exe runtimes and the GPU probes had only ever
+  # run on a developer's machine before this.
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    continue-on-error: ${{ matrix.optional }}
+    strategy:
+      # One red platform must not cancel the others: a Windows-only failure is
+      # exactly the result worth seeing next to a green macOS.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        optional: [false]
+        include:
+          # arm64 Linux and Windows on ARM. Kept optional: a runner shortage
+          # there should not block a merge.
+          - os: ubuntu-24.04-arm
+            optional: true
+          - os: windows-11-arm
+            optional: true
+    env:
+      # Electron needs a display, even for a window it never shows.
+      XVFB: ${{ startsWith(matrix.os, 'ubuntu') && 'xvfb-run --auto-servernum' || '' }}
+      # No signing identity on a CI runner, and none should be guessed at.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # Electron's own download cache and electron-builder's, wherever the
+          # platform keeps them.
+          path: |
+            ~/.cache/electron
+            ~/.cache/electron-builder
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: npm run selftest
+      # Ubuntu 24.04 runners forbid unprivileged user namespaces via AppArmor,
+      # so Chromium falls back to the setuid helper, which npm cannot install
+      # as root — and Electron aborts. Allowing them keeps the sandbox on.
+      - if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: ${{ env.XVFB }} npm run e2e
+      # The packaged app is a different program from the dev build: fuses,
+      # asar, the files list. Pack it for this platform and start it.
+      # Into release/<version>, where the smoke test looks by default. (No -c
+      # override here: PowerShell splits "-c.directories.output=…" in two.)
+      - run: npx electron-builder --dir --publish never
+      - run: ${{ env.XVFB }} npm run smoke
+
+  # New dependencies in a pull request: known advisories and licences that do
+  # not fit an MIT app. GitHub offers dependency review on private repositories
+  # only with Advanced Security, so the job waits until the repository is
+  # public instead of failing every PR until then.
+  #
+  # CodeQL: switch on "default setup" under Settings → Code security once the
+  # repository is public (free there). It needs no workflow file — and a file
+  # here would conflict with the default setup.
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: high
+          # What the tree holds today, plus the usual permissive licences.
+          # OFL-1.1 is the Inter font; CC-BY-4.0 is caniuse data (build only).
+          allow-licenses: >-
+            MIT, ISC, Apache-2.0, BSD-2-Clause, BSD-3-Clause, 0BSD, BlueOak-1.0.0,
+            Python-2.0, OFL-1.1, CC0-1.0, CC-BY-4.0, MPL-2.0, Unlicense, WTFPL, Zlib

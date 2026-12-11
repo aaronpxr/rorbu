@@ -1,0 +1,6 @@
+{
+  "CFBundleDisplayName": "Rorbu",
+  "NSCameraUsageDescription": "Rorbu nutzt die Kamera nur, um den Kopplungscode zu scannen, den Rorbu auf deinem Computer anzeigt.",
+  "NSLocalNetworkUsageDescription": "Rorbu verbindet sich über dein lokales Netz mit der Rorbu-App auf deinem Computer.",
+  "NSPhotoLibraryUsageDescription": "Rorbu hängt Fotos an einen Chat an. Sie gehen nur an deinen eigenen Computer oder bleiben auf diesem Gerät."
+}

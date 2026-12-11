@@ -1,0 +1,133 @@
+{
+  "toast": {
+    "ready": "{{name}} ist bereit",
+    "readyBody": "{{quant}} · in deinen Modellordner geladen",
+    "downloadFailed": "{{name}} konnte nicht heruntergeladen werden",
+    "searchFailed": "Die Suche ist fehlgeschlagen",
+    "loadFailed": "Das Modell konnte nicht geladen werden",
+    "loaded": "{{name}} ist geladen",
+    "local": "lokal"
+  },
+  "fit": {
+    "fits": "Passt – braucht {{size}}",
+    "tight_one": "Knapp – {{count}} Schicht läuft auf der CPU",
+    "tight_other": "Knapp – {{count}} Schichten laufen auf der CPU",
+    "tightPlain": "Knapp – Teile laufen auf der CPU",
+    "wontFit": "Passt nicht – braucht {{size}}"
+  },
+  "download": {
+    "paused": "Pausiert: {{name}}",
+    "failed": "Fehlgeschlagen: {{name}}",
+    "downloading": "{{name}} wird geladen",
+    "part": "Datei {{index}}/{{count}}",
+    "verifying": "wird geprüft…",
+    "rate": "{{received}} · {{speed}}/s · {{eta}}",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "cancel": "Abbrechen",
+    "progress": "Download-Fortschritt"
+  },
+  "card": {
+    "installed": "Installiert",
+    "ctx": "{{value}} Kontext",
+    "downloads": "{{value}} Downloads",
+    "quants": "Alle Quantisierungen zeigen",
+    "load": "Laden",
+    "get": "Holen",
+    "getAnyway": "Trotzdem holen",
+    "notInLibrary": "{{name}} ist nicht in der Bibliothek",
+    "notInLibraryBody": "Durchsuch den Modellordner neu oder lade es noch einmal herunter.",
+    "startFailed": "{{name}} konnte nicht gestartet werden"
+  },
+  "quant": {
+    "title": "Quantisierungen – {{name}}",
+    "collapse": "Einklappen",
+    "reading": "Repository wird gelesen…",
+    "col": {
+      "quant": "Quant",
+      "size": "Größe",
+      "memory": "Speicher",
+      "speed": "Tok/s",
+      "quality": "Qualität"
+    },
+    "note": "Geschwindigkeiten geschätzt für {{device}} bei 8k Kontext. Qualität ist die veröffentlichte MMLU-Differenz zu den F16-Gewichten.",
+    "machine": "diesen Rechner",
+    "downloading": "{{quant}} wird geladen",
+    "lossless": "verlustfrei",
+    "tooLarge": "zu groß",
+    "recommended": "Empfohlen",
+    "get": "Holen",
+    "startFailed": "Der Download konnte nicht starten"
+  },
+  "installed": {
+    "title": "Auf diesem Rechner",
+    "rescan": "Neu einlesen",
+    "renameFailed": "Umbenennen fehlgeschlagen",
+    "nameField": "Name des Modells",
+    "renameHint": "Doppelklick zum Umbenennen",
+    "loaded": "Geladen",
+    "measured": "{{value}} tok/s",
+    "rename": "Umbenennen",
+    "reveal": "Im Ordner zeigen",
+    "delete": "Von der Festplatte löschen",
+    "load": "Laden"
+  },
+  "delete": {
+    "title": "{{name}} löschen?",
+    "body": "Die Gewichte werden von der Festplatte entfernt. Das lässt sich nur durch einen erneuten Download rückgängig machen.",
+    "frees": "{{size}} werden frei",
+    "from": "Aus {{repo}}",
+    "loaded": "Das Modell ist gerade geladen und wird entladen",
+    "lastUsed": "Zuletzt benutzt: {{when}}",
+    "never": "nie",
+    "confirm": "Von der Platte löschen",
+    "done": "{{name}} gelöscht",
+    "freed": "{{size}} frei geworden"
+  },
+  "view": {
+    "title": "Modelle",
+    "summary": "{{count}} installiert · {{size}} belegt",
+    "free": "{{size}} frei",
+    "search": "Hugging Face durchsuchen",
+    "clear": "Suche leeren",
+    "import": "Importieren",
+    "expert": "Expertenmodus",
+    "results": "Ergebnisse für „{{query}}“",
+    "noResults": "Auf Hugging Face passt nichts dazu, zumindest nicht als GGUF.",
+    "recommended": "Empfohlen für deinen Rechner",
+    "noCatalogue": "Der Katalog ist nicht verfügbar – du bist offline, oder Hugging Face ist nicht erreichbar. Importiere stattdessen eine .gguf-Datei.",
+    "trending": "Gerade beliebt auf Hugging Face",
+    "installed": "Installiert",
+    "get": "Holen"
+  },
+  "capability": {
+    "chat": "Chat",
+    "code": "Code",
+    "vision": "Bilder",
+    "embedding": "Embeddings",
+    "tools": "Werkzeuge",
+    "reasoning": "denkt nach"
+  },
+  "blurb": {
+    "gguf": "{{params}}-GGUF-Build.",
+    "ggufDownloads": "{{params}}-GGUF-Build, {{downloads}} Downloads.",
+    "curated": {
+      "qwen3-14b": "Der beste Allrounder dieser Größe. Starkes logisches Denken, 128k Kontext.",
+      "qwen3-coder-30b": "MoE – läuft wie ein 3B-Modell und denkt wie ein 30B-Modell. Standard für den Code-Agenten.",
+      "llama-3.3-70b": "Schreibt auf Spitzenniveau, ist aber schwer – rechne mit 48 GB.",
+      "llama-3.2-3b": "Winzig und sofort da. Gut für kurze Fragen und Autovervollständigung.",
+      "qwen3-8b": "Das kleinste Qwen3, das noch eine ordentliche Seite schreibt. Gute Obergrenze für einen 16-GB-Rechner.",
+      "qwen3-4b": "Der Sweet Spot bei 8 GB. Kann Chat und kleine Änderungen gut; Designs werden schlicht, aber brauchbar.",
+      "gemma-3-4b": "Klein genug für 8 GB und kann sehen – auf einem schwachen Rechner der einzige Weg, Referenzbilder fürs Design zu nutzen.",
+      "qwen2.5-coder-3b": "Schnelle, gezielte Änderungen auf einem schwachen Rechner. Kein Planer – gib ihm eine Datei nach der anderen.",
+      "phi-4-mini": "Dicht und mathelastig für seine Größe. Hält sich ungewöhnlich genau an Anweisungen.",
+      "qwen3-1.7b": "Läuft überall, antwortet sofort. Reicht für kurze Fragen, ist mit echter Arbeit überfordert.",
+      "mistral-small-3.2": "Schnelle europäische Alternative, Apache 2.0.",
+      "gemma-3-12b": "Versteht Bilder, fasst gut zusammen.",
+      "nomic-embed-v2": "Embeddings für die Dateisuche.",
+      "deepseek-r1-32b": "Zeigt seinen Lösungsweg. Langsam, aber das beste lokale Reasoning bei 24 GB.",
+      "qwen2.5-coder-7b": "Klein, schnell und überraschend gut bei Änderungen.",
+      "phi-4": "Dicht, mathelastig, stärker als seine Größe vermuten lässt."
+    }
+  }
+}
