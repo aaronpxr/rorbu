@@ -15,6 +15,32 @@ machine. It has three workspaces behind one window:
   through plus the React components behind it, with version history and export. A revision is
   shown the page it is revising, so it changes that page rather than inventing a new one.
 
+## Quick start
+
+Needs Node.js 24 or newer (see [Requirements](#requirements)). Run it from source:
+
+```bash
+npm ci
+npm run dev
+```
+
+Build installers:
+
+```bash
+CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac   # .dmg and .zip, arm64 + x64
+npm run dist:win                                     # setup and portable .exe, x64 + arm64
+npm run dist:linux                                   # AppImage, .deb and .rpm
+```
+
+Keep `CSC_IDENTITY_AUTO_DISCOVERY=false` on the Mac build unless you mean to sign: without
+it, electron-builder signs with the first certificate in your keychain, and a personal
+*Apple Development* certificate puts your name into the app. The macOS files land in
+`~/Builds/Rorbu/<version>/`, the others in `release/<version>/`. On an Apple Silicon Mac
+without Rosetta 2, build Windows with `npm run dist:win -- -c.toolsets.nsis=1.2.1`.
+Host requirements, signing and releases are under [Building installers](#building-installers).
+
+## Under the hood
+
 A project can also be indexed for search. Point Rorbu at an embedding model and it cuts
 the tree into passages, embeds them, and answers questions by meaning rather than by
 spelling - "where sessions are validated" finds the code whether or not it says *session*.
