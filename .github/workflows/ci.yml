@@ -136,12 +136,12 @@ jobs:
 
   # New dependencies in a pull request: known advisories and licences that do
   # not fit an MIT app. GitHub offers dependency review on private repositories
-  # only with Advanced Security, so the job waits until the repository is
-  # public instead of failing every PR until then.
+  # only with Advanced Security, so the job runs only while the repository is
+  # public instead of failing every PR.
   #
-  # CodeQL: switch on "default setup" under Settings → Code security once the
-  # repository is public (free there). It needs no workflow file — and a file
-  # here would conflict with the default setup.
+  # CodeQL runs as GitHub's "default setup" (Settings → Code security), free on
+  # a public repository. It needs no workflow file, and a file here would
+  # conflict with the default setup.
   dependency-review:
     name: Dependency review
     if: github.event_name == 'pull_request' && !github.event.repository.private
