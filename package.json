@@ -58,7 +58,7 @@
     "@eslint/js": "^10.0.1",
     "@fontsource/inter": "^5.1.0",
     "@phosphor-icons/web": "^2.1.1",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/yauzl": "^3.4.0",
@@ -77,9 +77,9 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^17.1.9",
-    "typescript": "^5.7.2",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.5",
+    "vite": "^8.4.2",
     "zustand": "^5.0.16"
   },
   "overrides": {
