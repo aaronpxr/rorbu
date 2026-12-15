@@ -346,7 +346,21 @@ async function drive(wc) {
     check('installs a llama.cpp runtime', installed.ok && installed.value?.installed, JSON.stringify(installed).slice(0, 300))
     if (installed.ok) {
       check('the binary landed on disk', Boolean(installed.value.path), installed.value.path)
-      check('it reports a build number', /^b\d+|^v?\d/.test(String(installed.value.version)), String(installed.value.version))
+      // Not just any number: llama.cpp 1.1.1 was once read as "b1", and a runtime
+      // taken for that old got arguments it refuses. b6325 is FLASH_ATTN_VALUE_BUILD.
+      const build = Number(/^b(\d+)$/.exec(String(installed.value.version))?.[1] ?? 0)
+      check('it reports a believable build number', build >= 6325, String(installed.value.version))
+      // The switches serverArgs() passes a current build. `--version` comes last, so
+      // llama-server reads all of them, then exits without needing a model.
+      const flags = ['-c', '4096', '-t', '2', '-b', '512', '-ub', '512', '-a', 'x', '--jinja', '--flash-attn', 'on', '--load-mode', 'mmap+mlock']
+      const accepted = require('child_process').spawnSync(installed.value.path, [...flags, '--version'], {
+        encoding: 'utf8',
+        timeout: 60_000,
+        cwd: path.dirname(installed.value.path),
+        env: { ...process.env, LD_LIBRARY_PATH: path.dirname(installed.value.path) }
+      })
+      const said = `${accepted.stdout ?? ''}${accepted.stderr ?? ''}`
+      check('it accepts the arguments Rorbu starts it with', /version/i.test(said) && !/error while handling|invalid argument/i.test(said), said.slice(0, 300))
       const relisted = await run('window.rorbu.runtimes.list()')
       const active = (relisted.value ?? []).find((r) => r.installed && r.source === 'managed')
       check('it shows up as installed', Boolean(active), JSON.stringify((relisted.value ?? []).map((r) => [r.backend, r.installed, r.version])))

@@ -3756,6 +3756,9 @@ function testLaunchFit(): void {
   const GB = 1024 ** 3
   check('reads the build from --version', parseBuildNumber('version: 7407 (b1f3a6e5)\nbuilt with cc 13.2 for x86_64-linux-gnu') === 7407)
   check('and from the older wording', parseBuildNumber('llama-server build 4628 (cde3833)') === 4628)
+  const semver = 'version: 1.1.1-dev (build 13327, commit f8b8b0d8b)\nbuilt with AppleClang 21.0.0.21000101 for Darwin arm64'
+  check('and from the current one, which leads with a semantic version', parseBuildNumber(semver) === 13327, String(parseBuildNumber(semver)))
+  check('a semantic version alone is not a build', parseBuildNumber('version: 1.1.1-dev') === null && parseBuildNumber('version: 12.0') === null)
   check('a build that names none is unknown', parseBuildNumber('version: 0 (unknown)') === null && parseBuildNumber('') === null)
 
   const compute = defaultSettings({ modelsDir: '/m', runtimesDir: '/r' }).compute
@@ -3771,6 +3774,11 @@ function testLaunchFit(): void {
   const fa = (args: string[]): string => args.slice(args.indexOf('--flash-attn'), args.indexOf('--flash-attn') + 2).join(' ')
   check('flash attention as `on` for current builds', fa(serverArgs({ ...base, build: 7500 })) === '--flash-attn on')
   check('as a bare switch for builds before b6325', serverArgs({ ...base, build: 6000 }).includes('--flash-attn') && !fa(serverArgs({ ...base, build: 6000 })).endsWith(' on'))
+  const load = (build: number | null, mmap: boolean, mlock: boolean): string =>
+    serverArgs({ ...base, build, compute: { ...base.compute, mmap, mlock } }).filter((a, i, all) => /^--(no-mmap|mlock|load-mode)$/.test(a) || all[i - 1] === '--load-mode').join(' ')
+  check('the default way of loading passes no switch', load(13327, true, false) === '' && load(9000, true, false) === '')
+  check('mmap and mlock as --load-mode for current builds', [load(13327, false, false), load(13327, true, true), load(null, false, true)].join('; ') === '--load-mode none; --load-mode mmap+mlock; --load-mode mlock')
+  check('and as their own switches before b10145', load(10144, false, true) === '--no-mmap --mlock' && load(10144, true, true) === '--mlock', load(10144, false, true))
 
   const two = serverArgs({ ...base, gpuCount: 2, compute: { ...compute, gpuIndex: 1 } })
   check('one GPU picked of two really is the only one', two.join(' ').includes('--split-mode none --main-gpu 1'), two.join(' '))
