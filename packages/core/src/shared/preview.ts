@@ -37,10 +37,42 @@ export function withPreviewCsp(html: string): string {
   const rest = html.split(`${CSP_TAG}\n`).join('').split(CSP_TAG).join('')
   // Anything ahead of the doctype other than comments drops the page into
   // quirks mode, so the policy goes after it — never in front of it.
-  const doctype = /^(?:\s*<!--[\s\S]*?-->)*\s*<!doctype[^>]*>[ \t]*\r?\n?/i.exec(rest)
-  if (!doctype) return `${CSP_TAG}\n${rest}`
-  const lead = doctype[0].endsWith('\n') ? doctype[0] : `${doctype[0]}\n`
-  return `${lead}${CSP_TAG}\n${rest.slice(doctype[0].length)}`
+  const end = endOfDoctype(rest)
+  if (end === null) return `${CSP_TAG}\n${rest}`
+  const doctype = rest.slice(0, end)
+  return `${doctype}${doctype.endsWith('\n') ? '' : '\n'}${CSP_TAG}\n${rest.slice(end)}`
+}
+
+/**
+ * Where the doctype ends, its line break included, or null when the page does
+ * not open with one. Only comments and whitespace may come before it.
+ *
+ * One step per comment rather than one regex over all of them: that regex could
+ * split a run of comments in exponentially many ways, and a page opening with
+ * thirty of them and no doctype froze the app.
+ *
+ * Comments and whitespace are read the way the HTML parser reads them: `<!-->`
+ * and `<!--->` are complete comments, `--!>` ends one too, and a no-break space
+ * is text. Taking a comment to be longer than the browser does would put the
+ * policy behind markup that has already loaded.
+ */
+function endOfDoctype(html: string): number | null {
+  const open = /[\t\n\f\r ]*<!--(-?>)?/y
+  const close = /--!?>/g
+  let at = 0
+  for (;;) {
+    open.lastIndex = at
+    const comment = open.exec(html)
+    if (!comment) break
+    at = open.lastIndex
+    if (comment[1]) continue
+    close.lastIndex = at
+    if (!close.exec(html)) return null
+    at = close.lastIndex
+  }
+  const doctype = /[\t\n\f\r ]*<!doctype[^>]*>[ \t]*\r?\n?/iy
+  doctype.lastIndex = at
+  return doctype.test(html) ? doctype.lastIndex : null
 }
 
 /**

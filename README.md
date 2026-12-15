@@ -179,10 +179,8 @@ Building locally and running it yourself needs none of this.
 its own, so an install stays where it is until someone looks. That matters here more than
 usual: the runtime installer depends on how llama.cpp names its release assets, and a
 rename upstream is the difference between a fix and a permanently broken Install button on
-someone else's machine. The feed is still off (`publish: null`), for two reasons: the
-repository is private, and electron-updater cannot read releases from a private repository
-without a token baked into the app; and the update check does not yet respect offline
-mode. Once both are settled, set in `electron-builder.yml`:
+someone else's machine. The feed is still off (`publish: null`) because there is no
+published release yet for it to read. To turn it on, set in `electron-builder.yml`:
 
 ```yaml
 publish:

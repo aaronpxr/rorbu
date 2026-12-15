@@ -27,6 +27,9 @@ IDs in brackets name the findings of that review.
   that let other processes inject libraries are gone (L15).
 - A link inside a project that points out of it no longer opens what is behind it in the
   file preview; the project views resolve links the way the code agent already did (L3).
+- The design preview's own network block also leads a page that opens with unusual comments
+  such as `<!-->`. Until now only the app window's policy stopped such a page. Many
+  comments in a row no longer freeze the app.
 
 ### Fixed
 

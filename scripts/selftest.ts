@@ -4360,6 +4360,18 @@ function testPreviewCspLeads(): void {
   check('a page without <head> but with <header> is still covered', headless.startsWith('<meta http-equiv="Content-Security-Policy"'), headless.slice(0, 80))
   const commented = withPreviewCsp('<!-- made by rorbu -->\n<!doctype html>\n<html><body></body></html>')
   check('a comment before the doctype keeps it ahead of the policy', commented.indexOf('<!doctype html>') < commented.indexOf(ours), commented.slice(0, 120))
+  // CodeQL js/redos: each further comment doubled the time, so 40 never finished.
+  const started = Date.now()
+  const many = withPreviewCsp('<!-- note -->\n'.repeat(5000) + '<html></html>')
+  check('many comments and no doctype do not hang', Date.now() - started < 1000 && many.startsWith('<meta'), `${Date.now() - started} ms`)
+  check('many comments ahead of a doctype are still skipped', withPreviewCsp('<!-- note -->\n'.repeat(5000) + '<!doctype html>\n<p>').endsWith(`<!doctype html>\n<meta http-equiv="Content-Security-Policy" ${ours}>\n<p>`))
+  // The browser ends these comments, or starts the body, before the doctype.
+  for (const lead of ['<!--><img src="x">-->', '<!---><img src="x">-->', '<!-- a --!><img src="x">-->', '\u00a0']) {
+    const early = withPreviewCsp(`${lead}<!doctype html><p>`)
+    check(`the policy leads a page opening with ${JSON.stringify(lead)}`, early.startsWith('<meta'), early.slice(0, 80))
+  }
+  const odd = withPreviewCsp('<!--><!--->\n<!-- a --!><!doctype html>\n<p>')
+  check('short comments ahead of a doctype are skipped too', odd.indexOf('<!doctype html>') < odd.indexOf(ours), odd.slice(0, 80))
   check('the export takes ours off again', !stripPreviewCsp(withPreviewCsp('<!DOCTYPE html>\n<html></html>')).includes(PREVIEW_CSP))
   check('leaving the document as it was', stripPreviewCsp(withPreviewCsp('<!DOCTYPE html>\n<html></html>')) === '<!DOCTYPE html>\n<html></html>')
 }
