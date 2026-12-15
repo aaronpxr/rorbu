@@ -11,7 +11,7 @@ import { runtimes } from './runtimes'
 import { hardwareSnapshot, invalidateHardwareCache } from '../hardware'
 import { readGgufMeta } from '../models/gguf'
 import { fitInputFromGguf, gpuLayersFor } from '@core/models/fit'
-import { FIT_BUILD, pickDevice, serverArgs, type ServerMode } from './serverArgs'
+import { FIT_BUILD, listsDevice, pickDevice, serverArgs, type ServerMode } from './serverArgs'
 import { logFile, type LogFile } from '../logger'
 import { forgetPid, notePid } from './serverPids'
 import { keepAwake } from '../power'
@@ -56,18 +56,24 @@ export function parseOffload(text: string): Offload | null {
  * Release builds of llama.cpp load their GPU backend as a plugin and skip one
  * that will not load — a missing cudart, ROCm not installed — without a log
  * line. The runtime still starts, the UI said "CUDA", and every token came off
- * the CPU. llama.cpp only prints the offload line when it has a GPU to offload
- * to, so no line, or zero layers, means the CPU — unless zero is what was asked.
+ * the CPU. Zero layers in the offload line means the CPU, unless zero is what was
+ * asked for.
+ *
+ * No line used to mean the same, but builds since about b9300 keep it out of the
+ * log at the normal verbosity, and every GPU user was told "CPU only". So without
+ * the line the runtime's `--list-devices` decides: a backend that did not load has
+ * no device there. Null, when it could not be asked, is no reason for an alarm.
  */
 export function observedBackend(
   backend: Backend,
   args: string[],
-  offload: Offload | null
+  offload: Offload | null,
+  deviceListed: boolean | null = null
 ): { backend: Backend; warning?: string } {
   if (backend === 'cpu') return { backend }
   const ngl = args.indexOf('-ngl')
   if (ngl !== -1 && args[ngl + 1] === '0') return { backend: 'cpu' }
-  if (offload && offload.layers > 0) return { backend }
+  if (offload ? offload.layers > 0 : deviceListed !== false) return { backend }
   const label = { cuda: 'CUDA', metal: 'Metal', vulkan: 'Vulkan', rocm: 'ROCm', cpu: 'CPU' }[backend]
   return {
     backend: 'cpu',
@@ -107,18 +113,24 @@ async function freePort(attempts = 3): Promise<number> {
   throw last ?? new Error('Could not find a free port for the model runtime')
 }
 
+/** What the runtime's own `--list-devices` prints; null when the build cannot list them. */
+async function listDevices(bin: string, env: NodeJS.ProcessEnv): Promise<string | null> {
+  try {
+    const { stdout, stderr } = await run(bin, ['--list-devices'], { env, timeout: 15_000, killSignal: 'SIGKILL', windowsHide: true })
+    return `${stdout}\n${stderr}`
+  } catch {
+    return null
+  }
+}
+
 /**
  * The device to run on when there are several GPUs, from the runtime's own
  * `--list-devices`. Null when the build cannot list them (it then gets
  * `--split-mode none --main-gpu`), or when the pick matches nothing.
  */
 async function deviceFor(bin: string, env: NodeJS.ProcessEnv, gpuNames: string[], index: number, backend: Backend): Promise<string | null> {
-  try {
-    const { stdout, stderr } = await run(bin, ['--list-devices'], { env, timeout: 15_000, killSignal: 'SIGKILL', windowsHide: true })
-    return pickDevice(`${stdout}\n${stderr}`, gpuNames, index, backend)
-  } catch {
-    return null
-  }
+  const listing = await listDevices(bin, env)
+  return listing === null ? null : pickDevice(listing, gpuNames, index, backend)
 }
 
 /**
@@ -360,8 +372,9 @@ export class LlamaServer extends EventEmitter {
     }
     this.endpointUrl = endpoint
 
-    const observed = observedBackend(backend, args, this.offload)
-    const offloadNote = this.offload ? `${this.offload.layers}/${this.offload.total} layers on the GPU` : 'no GPU offload reported'
+    const listing = backend === 'cpu' || this.offload ? null : await listDevices(resolved.path, env)
+    const observed = observedBackend(backend, args, this.offload, listing === null ? null : listsDevice(listing, backend))
+    const offloadNote = this.offload ? `${this.offload.layers}/${this.offload.total} layers on the GPU` : 'offload not reported'
     this.log.write(`=== ready on ${observed.backend} (${offloadNote})\n`)
     if (observed.warning) {
       console.warn('[runtime]', observed.warning)

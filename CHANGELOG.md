@@ -5,6 +5,31 @@ What changed for people who use Rorbu, newest first. The format follows
 [Semantic Versioning](https://semver.org/). The release workflow refuses a tag whose
 version has no section here, and uses the section as the release notes.
 
+## [0.9.5] – 2026-12-15
+
+### Fixed
+
+- The status bar no longer says "CPU only" while the model runs on the GPU. Current
+  llama.cpp builds keep the line Rorbu looked for out of their log; without it, Rorbu now
+  asks the runtime which GPUs it sees. The model itself was never slower.
+
+### Installing
+
+The builds are **not signed**, so macOS and Windows warn before the first start:
+
+- **macOS:** `arm64.dmg` for Apple Silicon, `x64.dmg` for Intel. Drag Rorbu to
+  Applications and open it once; macOS refuses. Then choose *Open Anyway* under System
+  Settings → Privacy & Security.
+- **Windows:** `x64-setup.exe` for most PCs, `arm64-setup.exe` for Windows on ARM;
+  `portable.exe` runs without installing. If SmartScreen steps in, choose *More info* →
+  *Run anyway*.
+- **Linux:** prefer the `.deb` or `.rpm`; the `.AppImage` runs without installing.
+
+`SHA256SUMS` lists the checksum of every file, and
+`gh attestation verify <file> --repo aaronpxr/rorbu` shows that this repository's release
+workflow built it. Rorbu does not update itself yet; new versions appear on the releases
+page. Models and the llama.cpp runtime are not included: the setup downloads what you pick.
+
 ## [0.9.4] – 2026-12-15
 
 Models start again with a current llama.cpp runtime. Anyone on 0.9.3 should update: install
