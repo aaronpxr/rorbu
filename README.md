@@ -17,7 +17,11 @@ machine. It has three workspaces behind one window:
 
 ## Quick start
 
-Needs Node.js 24 or newer (see [Requirements](#requirements)). Run it from source:
+Ready-made installers for macOS, Windows and Linux are on the
+[releases page](https://github.com/aaronpxr/rorbu/releases). They are not signed; the
+release notes say how to open them.
+
+To build it yourself you need Node.js 24 or newer (see [Requirements](#requirements)). Run it from source:
 
 ```bash
 npm ci
@@ -126,8 +130,9 @@ artefacts, a CycloneDX SBOM of the whole dependency tree and `SHA256SUMS`. Publi
 draft is a decision someone makes by hand. On a public repository it also attaches build
 provenance; GitHub offers that on private ones only with Enterprise Cloud.
 
-A platform without its secrets is built unsigned, with a warning in the run - fine for
-testing, not for handing out.
+A platform without its secrets is built unsigned, with a warning in the run. The releases
+so far are: whoever installs one has to get past Gatekeeper or SmartScreen by hand, and
+the release notes say how.
 
 **macOS.** Distributing outside the Mac App Store needs a **Developer ID Application**
 certificate specifically: *Apple Development* is for your own registered machines, and
@@ -179,8 +184,10 @@ Building locally and running it yourself needs none of this.
 its own, so an install stays where it is until someone looks. That matters here more than
 usual: the runtime installer depends on how llama.cpp names its release assets, and a
 rename upstream is the difference between a fix and a permanently broken Install button on
-someone else's machine. The feed is still off (`publish: null`) because there is no
-published release yet for it to read. To turn it on, set in `electron-builder.yml`:
+someone else's machine. The feed is still off (`publish: null`) because the
+builds are not signed: Squirrel.Mac refuses to update an unsigned app, and on Windows
+nothing would vouch for what the updater installs. Once they are, set in
+`electron-builder.yml`:
 
 ```yaml
 publish:
@@ -190,7 +197,8 @@ publish:
   releaseType: draft
 ```
 
-The release workflow then also uploads the `latest*.yml` manifests the updater reads.
+electron-builder then also writes the `latest*.yml` manifests the updater reads; add them
+to the files the release workflow uploads.
 Rorbu checks once, quietly, a few seconds after launch, and on demand from Help → Nach
 Updates suchen; nothing downloads without being asked. Without a `publish:` block the
 updater does nothing at all rather than failing in the background.
