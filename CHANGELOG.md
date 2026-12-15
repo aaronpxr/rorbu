@@ -5,10 +5,28 @@ What changed for people who use Rorbu, newest first. The format follows
 [Semantic Versioning](https://semver.org/). The release workflow refuses a tag whose
 version has no section here, and uses the section as the release notes.
 
-## [0.9.3] – not yet released
+## [0.9.3] – 2026-12-15
 
-The release that came out of a review of the whole code base in October 2026; the
-IDs in brackets name the findings of that review.
+The first public release. It came out of a review of the whole code base in October 2026;
+the IDs in brackets name the findings of that review, and "no longer" compares with the
+builds before it, which were never published.
+
+### Installing
+
+The builds are **not signed**, so macOS and Windows warn before the first start:
+
+- **macOS:** `arm64.dmg` for Apple Silicon, `x64.dmg` for Intel. Drag Rorbu to
+  Applications and open it once; macOS refuses. Then choose *Open Anyway* under System
+  Settings → Privacy & Security.
+- **Windows:** `x64-setup.exe` for most PCs, `arm64-setup.exe` for Windows on ARM;
+  `portable.exe` runs without installing. If SmartScreen steps in, choose *More info* →
+  *Run anyway*.
+- **Linux:** prefer the `.deb` or `.rpm`; the `.AppImage` runs without installing.
+
+`SHA256SUMS` lists the checksum of every file, and
+`gh attestation verify <file> --repo aaronpxr/rorbu` shows that this repository's release
+workflow built it. Rorbu does not update itself yet; new versions appear on the releases
+page. Models and the llama.cpp runtime are not included: the setup downloads what you pick.
 
 ### Security
 
@@ -22,7 +40,7 @@ IDs in brackets name the findings of that review.
   Docker config, `*.tfvars` and others (M1).
 - The packaged app can no longer be run as plain Node, take `NODE_OPTIONS` or `--inspect`,
   load code from outside its signed archive, or accept a remote debugger (R2).
-- Dependencies without known advisories, Electron 44.10.0 among them (R1).
+- Dependencies brought up to date, Electron 44.12.2 among them (R1).
 - macOS: the app asks the system for nothing beyond what Electron needs; the entitlements
   that let other processes inject libraries are gone (L15).
 - A link inside a project that points out of it no longer opens what is behind it in the
