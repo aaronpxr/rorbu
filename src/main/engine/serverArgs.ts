@@ -46,6 +46,14 @@ export function parseBuildNumber(text: string): number | null {
   return n > 0 ? n : null
 }
 
+const DEVICE_PREFIX: Record<Backend, string> = { cuda: 'CUDA', vulkan: 'Vulkan', rocm: 'ROCm', metal: 'MTL', cpu: '' }
+
+/** Whether `--list-devices` names any device of this backend, i.e. the backend came up. */
+export function listsDevice(listing: string, backend: Backend): boolean {
+  const prefix = DEVICE_PREFIX[backend]
+  return Boolean(prefix) && new RegExp(`^\\s*${prefix}\\d+:`, 'm').test(listing)
+}
+
 /**
  * The llama.cpp device for the GPU picked in Settings, from `--list-devices`:
  *
@@ -58,7 +66,7 @@ export function parseBuildNumber(text: string): number | null {
  * instead; two cards of the same model by their order among themselves.
  */
 export function pickDevice(listing: string, gpuNames: string[], index: number, backend: Backend): string | null {
-  const prefix = { cuda: 'CUDA', vulkan: 'Vulkan', rocm: 'ROCm', metal: 'MTL', cpu: '' }[backend]
+  const prefix = DEVICE_PREFIX[backend]
   if (!prefix) return null
   const norm = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
   const devices = [...listing.matchAll(/^\s*([A-Za-z]+\d+):\s*(.+?)\s*\(\d+ MiB/gm)]

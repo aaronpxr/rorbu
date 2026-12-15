@@ -18,7 +18,7 @@ import { CURATED } from '@core/catalog/curated'
 import { completeSet, groupPartsByQuant, projectorPart, type HfTreeEntry } from '@core/catalog/parts'
 import { projectorFor, projectorStem } from '@core/models/projector'
 import { withProjector } from '../src/main/models/registry'
-import { parseBuildNumber, pickDevice, serverArgs } from '../src/main/engine/serverArgs'
+import { listsDevice, parseBuildNumber, pickDevice, serverArgs } from '../src/main/engine/serverArgs'
 import { embedInBatches } from '@core/rag/batch'
 import { projectIndex } from '../src/main/rag/index'
 import { paths } from '../src/main/paths'
@@ -3634,8 +3634,13 @@ async function testDiagnostics(dir: string): Promise<void> {
   check('and the older spelling', parseOffload('llm_load_tensors: offloaded 20/41 layers to GPU')?.layers === 20)
   check('no line, no offload', parseOffload('main: server is listening') === null)
   check('a CUDA run with every layer on the GPU stays CUDA', observedBackend('cuda', ['-ngl', '999'], { layers: 33, total: 33 }).backend === 'cuda')
-  const silent = observedBackend('cuda', [], null)
-  check('a CUDA run that offloaded nothing is the CPU', silent.backend === 'cpu' && Boolean(silent.warning), JSON.stringify(silent))
+  const silent = observedBackend('cuda', [], null, false)
+  check('a CUDA run whose runtime lists no CUDA device is the CPU', silent.backend === 'cpu' && Boolean(silent.warning), JSON.stringify(silent))
+  const quiet = observedBackend('metal', ['-ngl', '999'], null, true)
+  check('no offload line but a Metal device is Metal, without a warning', quiet.backend === 'metal' && !quiet.warning, JSON.stringify(quiet))
+  check('and nothing known is no reason to warn', !observedBackend('vulkan', [], null, null).warning)
+  const m6 = 'Available devices:\n  MTL0: Apple M6 (12124 MiB, 12123 MiB free)\n  BLAS: Accelerate (0 MiB, 0 MiB free)\n'
+  check('the device list tells whether a backend came up', listsDevice(m6, 'metal') && !listsDevice(m6, 'vulkan') && !listsDevice('Available devices:\n', 'cuda'))
   check('zero of n layers is the CPU too', observedBackend('vulkan', [], { layers: 0, total: 33 }).backend === 'cpu')
   const asked = observedBackend('cuda', ['-ngl', '0'], { layers: 0, total: 33 })
   check('unless zero is what was asked, which needs no warning', asked.backend === 'cpu' && !asked.warning)
@@ -3668,6 +3673,23 @@ setTimeout(() => {
     check('and says why', warnings.length === 1 && warnings[0].includes('CPU'), warnings.join(' | '))
     const written = readFileSync(join(logsDir(), 'p9-test-server.log'), 'utf8')
     check('the runtime output lands in its own log file', written.includes('offloaded 0/33 layers') && written.includes(fakeBin), written.slice(0, 200))
+    await server.stop()
+
+    // Current builds keep the offload line to themselves; only the device list tells.
+    for (const [device, expected] of [['Vulkan0: Some GPU (8192 MiB, 8000 MiB free)', 'vulkan'], ['', 'cpu']] as const) {
+      writeFileSync(
+        fakeBin,
+        `#!${process.execPath}
+const args = process.argv.slice(2)
+if (args.includes('--list-devices')) console.log('Available devices:\\n  ${device}')
+else require('http').createServer((req, res) => res.end('{"status":"ok"}')).listen(Number(args[args.indexOf('--port') + 1]), '127.0.0.1')
+`
+      )
+      warnings.length = 0
+      const quietly = await server.start({ id: 'fake', path: join(dir, 'fake.gguf') } as unknown as InstalledModel, 512)
+      check(`without an offload line, ${device ? 'a listed GPU' : 'no listed GPU'} reads as ${expected}`, quietly.backend === expected && warnings.length === (device ? 0 : 1), `${quietly.backend} ${warnings.join(' | ')}`)
+      await server.stop()
+    }
   } finally {
     await server.stop()
     settings.patch({ compute: savedCompute })
