@@ -34,6 +34,11 @@ updates:
       # @types/node follows the Node major in .nvmrc, not the newest one.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # typescript-eslint does not support TypeScript 7 yet (its peer range ends
+      # below 6.1), so npm ci fails on it and takes the whole build group along.
+      # Drop this once it does.
+      - dependency-name: typescript
+        versions: ['>=7']
 
   - package-ecosystem: github-actions
     directory: /
