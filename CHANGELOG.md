@@ -5,6 +5,41 @@ What changed for people who use Rorbu, newest first. The format follows
 [Semantic Versioning](https://semver.org/). The release workflow refuses a tag whose
 version has no section here, and uses the section as the release notes.
 
+## [0.9.4] – 2026-12-15
+
+Models start again with a current llama.cpp runtime. Anyone on 0.9.3 should update: install
+this version over the old one; chats, settings, models and runtimes stay.
+
+### Fixed
+
+- No model started with a current llama.cpp build; the error was `error while handling
+  argument "--flash-attn": expected value for argument`. llama.cpp now calls itself
+  `1.1.1-dev (build 13327)` instead of `13327`, and Rorbu took that for build 1.
+- Turning off "Memory-map the weights" or turning on "Lock weights in RAM" no longer keeps
+  a model from starting: llama.cpp replaced both switches with `--load-mode`.
+
+### For contributors
+
+- The nightly job now also checks that the runtime it installs accepts the arguments Rorbu
+  starts it with.
+
+### Installing
+
+The builds are **not signed**, so macOS and Windows warn before the first start:
+
+- **macOS:** `arm64.dmg` for Apple Silicon, `x64.dmg` for Intel. Drag Rorbu to
+  Applications and open it once; macOS refuses. Then choose *Open Anyway* under System
+  Settings → Privacy & Security.
+- **Windows:** `x64-setup.exe` for most PCs, `arm64-setup.exe` for Windows on ARM;
+  `portable.exe` runs without installing. If SmartScreen steps in, choose *More info* →
+  *Run anyway*.
+- **Linux:** prefer the `.deb` or `.rpm`; the `.AppImage` runs without installing.
+
+`SHA256SUMS` lists the checksum of every file, and
+`gh attestation verify <file> --repo aaronpxr/rorbu` shows that this repository's release
+workflow built it. Rorbu does not update itself yet; new versions appear on the releases
+page. Models and the llama.cpp runtime are not included: the setup downloads what you pick.
+
 ## [0.9.3] – 2026-12-15
 
 The first public release. It came out of a review of the whole code base in October 2026;

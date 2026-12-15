@@ -23,12 +23,25 @@ export const FIT_BUILD = 7407
 export const FLASH_ATTN_VALUE_BUILD = 6325
 
 /**
- * The build number from `llama-server --version`, which prints
- * `version: 7407 (b1f3a6e5)`; older or repackaged builds say `build 4628`.
- * Null when it names none (a distro package printing `version: 0`).
+ * `--load-mode` replaces `--no-mmap` and `--mlock`, which b10875 and later refuse.
+ * It is older than this, but b10145 is the first build that knows `mmap+mlock`.
+ */
+export const LOAD_MODE_BUILD = 10145
+
+/**
+ * The build number from `llama-server --version`, which has had three forms:
+ *
+ *   version: 1.1.1-dev (build 13327, commit f8b8b0d8b)   now
+ *   version: 7407 (b1f3a6e5)                             before that
+ *   llama-server build 4628 (cde3833)                    older or repackaged
+ *
+ * "build" is looked for first, and a bare version only counts when it is a whole
+ * number: reading 1.1.1 as build 1 gave a current runtime the arguments of an
+ * ancient one, and it refused to start on them. Null when no build is named (a
+ * distro package printing `version: 0`), which is treated as current.
  */
 export function parseBuildNumber(text: string): number | null {
-  const m = /\bversion:\s*b?(\d+)/i.exec(text) ?? /\bbuild\s+b?(\d+)/i.exec(text)
+  const m = /\bbuild:?\s+b?(\d+)\b/i.exec(text) ?? /\bversion:\s*b?(\d+)(?![\w.])/i.exec(text)
   const n = m ? Number(m[1]) : 0
   return n > 0 ? n : null
 }
@@ -96,6 +109,13 @@ function gpuLayerArgs(input: ServerArgsInput): string[] {
   return ['-ngl', String(input.gpuLayersThatFit ?? 999)]
 }
 
+/** How the weights get into memory. Nothing for the default, which is mmap in every build. */
+function loadModeArgs({ build, compute: { mmap, mlock } }: ServerArgsInput): string[] {
+  if (mmap && !mlock) return []
+  if (build != null && build < LOAD_MODE_BUILD) return [...(mmap ? [] : ['--no-mmap']), ...(mlock ? ['--mlock'] : [])]
+  return ['--load-mode', mlock ? (mmap ? 'mmap+mlock' : 'mlock') : 'none']
+}
+
 export function splitArgs(s: string): string[] {
   const out: string[] = []
   const re = /"([^"]*)"|'([^']*)'|(\S+)/g
@@ -154,8 +174,7 @@ export function serverArgs(input: ServerArgsInput): string[] {
   if (c.flashAttention) {
     args.push(...(input.build != null && input.build < FLASH_ATTN_VALUE_BUILD ? ['--flash-attn'] : ['--flash-attn', 'on']))
   }
-  if (!c.mmap) args.push('--no-mmap')
-  if (c.mlock) args.push('--mlock')
+  args.push(...loadModeArgs(input))
   // "Only the one you pick is used": `--main-gpu` alone did not do that — with
   // the default split mode every GPU still takes a share of the layers.
   if (input.backend !== 'cpu' && input.gpuCount > 1) {
