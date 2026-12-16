@@ -2,7 +2,7 @@
   "name": "rorbu",
   "productName": "Rorbu",
   "desktopName": "rorbu.desktop",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "private": true,
   "description": "Rorbu — a local AI workspace. Chat, a coding agent, and a design agent, all running on models on your own machine.",
   "author": {
@@ -10,13 +10,13 @@
     "email": "124502420+aaronpxr@users.noreply.github.com"
   },
   "license": "MIT",
-  "homepage": "https://github.com/aaronpxr/rorbu#readme",
+  "homepage": "https://github.com/aaronpxr/rorbu-local-ai#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aaronpxr/rorbu.git"
+    "url": "git+https://github.com/aaronpxr/rorbu-local-ai.git"
   },
   "bugs": {
-    "url": "https://github.com/aaronpxr/rorbu/issues"
+    "url": "https://github.com/aaronpxr/rorbu-local-ai/issues"
   },
   "main": "./out/main/index.js",
   "type": "module",

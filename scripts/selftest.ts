@@ -35,7 +35,7 @@ import { preflight, versionInvocation } from '../src/main/agent/preflight'
 import { streamChat, complete } from '@core/engine/openaiClient'
 import { openAICompatibleBackend } from '@core/engine/openaiBackend'
 import { desktopPlatform, nodeFileSystem } from '../src/main/ports'
-import { buildReleases, companionAssetFor, cudaVersionOf, installSpaceNeeded, pickRelease, resolveBackend, scoreAsset, type Asset, type Host, type Release } from '../src/main/engine/releaseAssets'
+import { buildReleases, companionAssetFor, cudaVersionOf, installSpaceNeeded, LAST_INTEL_MAC_TAG, pickRelease, resolveBackend, scoreAsset, type Asset, type Host, type Release } from '../src/main/engine/releaseAssets'
 import { clearLeftovers, mergeFlat, renameWithRetry, replaceDirectory, retireDirectory } from '../src/main/engine/installDir'
 import { FileCache } from '../src/main/store/fileCache'
 import { localServer } from '../src/main/server/openaiServer'
@@ -4094,6 +4094,24 @@ async function testRuntimeFetchLimits(): Promise<void> {
     silent.close()
   }
   check('a silent network gives up instead of waiting for ever', Date.now() - started < 5000 && message.includes('did not answer'), message)
+
+  // Upstream stopped building for Intel Macs after b13171.
+  const build = (tag: string, ...hosts: string[]): Release => ({ tag_name: tag, assets: hosts.map((h) => asset(`llama-${tag}-bin-${h}.tar.gz`, 1)) })
+  const intel: Host = { platform: 'darwin', arch: 'x64' }
+  const asked: string[] = []
+  const github = (listing: Release[]) => async (url: string): Promise<Response> => {
+    asked.push(url)
+    return Response.json(url.endsWith(`/tags/${LAST_INTEL_MAC_TAG}`) ? build(LAST_INTEL_MAC_TAG, 'macos-arm64', 'macos-x64') : listing)
+  }
+  const armOnly = [build('b13358', 'macos-arm64')]
+  const old = pickRelease(await buildReleases(300, github(armOnly), intel), 'cpu', intel)
+  check('an Intel Mac gets the last build made for it', old?.asset.name === `llama-${LAST_INTEL_MAC_TAG}-bin-macos-x64.tar.gz`, old?.asset.name)
+  asked.length = 0
+  const back = pickRelease(await buildReleases(300, github([build('b13400', 'macos-x64')]), intel), 'cpu', intel)
+  check('a newer one, should upstream build it again', back?.release.tag_name === 'b13400' && asked.length === 1, asked.join(' '))
+  asked.length = 0
+  await buildReleases(300, github(armOnly), { platform: 'darwin', arch: 'arm64' })
+  check('and nobody else asks for the old release', asked.length === 1, asked.join(' '))
 }
 
 /* ------------------------------------------------ one long line, not a file */

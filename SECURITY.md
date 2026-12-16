@@ -7,7 +7,7 @@ can reach, so its security bugs matter. Thank you for reporting them privately.
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Use GitHub's private reporting instead:
-**Security → Report a vulnerability** on <https://github.com/aaronpxr/rorbu>. If that is
+**Security → Report a vulnerability** on <https://github.com/aaronpxr/rorbu-local-ai>. If that is
 not available to you, open an issue that asks for a private contact, without any details.
 
 Helpful to include:
