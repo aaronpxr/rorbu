@@ -83,11 +83,15 @@ const check = (name, ok, detail) => {
 }
 
 const releases = await buildReleases()
+const intelMac = { platform: 'darwin', arch: 'x64' }
+// An Intel Mac gets a listing of its own: upstream no longer builds for it.
+const intelMacReleases = await buildReleases(undefined, undefined, intelMac)
 console.log(`llama.cpp releases with binaries: ${releases.map((r) => r.tag_name).slice(0, 5).join(', ')}…\n`)
 
 for (const { host, backend, native, companion } of pairs) {
   const label = `${host.platform}-${host.arch} ${backend}`
-  const picked = pickRelease(releases, backend, host)
+  const own = host.platform === intelMac.platform && host.arch === intelMac.arch ? intelMacReleases : releases
+  const picked = pickRelease(own, backend, host)
   if (!picked) {
     check(label, false, 'nothing to install')
     continue

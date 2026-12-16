@@ -18,7 +18,7 @@ machine. It has three workspaces behind one window:
 ## Quick start
 
 Ready-made installers for macOS, Windows and Linux are on the
-[releases page](https://github.com/aaronpxr/rorbu/releases). They are not signed; the
+[releases page](https://github.com/aaronpxr/rorbu-local-ai/releases). They are not signed; the
 release notes say how to open them.
 
 To build it yourself you need Node.js 24 or newer (see [Requirements](#requirements)). Run it from source:

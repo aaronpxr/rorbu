@@ -7,7 +7,15 @@ import type { Backend } from '@shared/types'
  * the naming scheme upstream has changed before and will change again.
  */
 
-const RELEASES = 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20'
+const API = 'https://api.github.com/repos/ggml-org/llama.cpp/releases'
+const RELEASES = `${API}?per_page=20`
+
+/**
+ * The last build with a macos-x64 archive. Upstream removed that job on
+ * 2026-12-11 (ggml-org/llama.cpp#34402), so an Intel Mac found nothing to
+ * install in the recent releases. It stays on this one.
+ */
+export const LAST_INTEL_MAC_TAG = 'b13171'
 
 export interface Asset {
   name: string
@@ -240,19 +248,37 @@ export function installSpaceNeeded(assets: Asset[], marginBytes: number): number
  * GitHub's "latest release" for llama.cpp is a tag with no binaries — the real
  * builds are tagged bNNNN and published as prereleases.
  *
+ * For an Intel Mac the last release that still had its build comes at the end,
+ * unless a recent one has it.
+ *
  * `get` is handed in rather than imported: the app passes `externalFetch`
  * (system proxy and certificates, see net.ts), and this file stays free of
  * Electron.
  */
 export async function buildReleases(
   timeoutMs = 15_000,
-  get: (url: string, init?: RequestInit) => Promise<Response> = fetch
+  get: Get = fetch,
+  host: Host = THIS_HOST
 ): Promise<Release[]> {
+  const releases = (await askGitHub(RELEASES, timeoutMs, get)) as Release[]
+  if (!Array.isArray(releases)) throw new Error('GitHub returned an unexpected release listing')
+
+  const builds = releases.filter((r) => (r.assets ?? []).some((a) => /^llama-b\d+-bin-/.test(a.name)))
+  if (!builds.length) throw new Error('No llama.cpp build releases found on GitHub')
+  if (host.platform === 'darwin' && host.arch === 'x64' && !pickRelease(builds, 'cpu', host)) {
+    builds.push((await askGitHub(`${API}/tags/${LAST_INTEL_MAC_TAG}`, timeoutMs, get)) as Release)
+  }
+  return builds
+}
+
+type Get = (url: string, init?: RequestInit) => Promise<Response>
+
+async function askGitHub(url: string, timeoutMs: number, get: Get): Promise<unknown> {
   let res: Response
   try {
     // Without a timeout a network that swallows packets left the Install
     // button spinning for good.
-    res = await get(RELEASES, { headers: { 'User-Agent': 'Rorbu' }, signal: AbortSignal.timeout(timeoutMs) })
+    res = await get(url, { headers: { 'User-Agent': 'Rorbu' }, signal: AbortSignal.timeout(timeoutMs) })
   } catch (err) {
     if ((err as Error).name === 'TimeoutError') {
       throw new Error('GitHub did not answer in time while looking for llama.cpp builds. Check the connection and try again.', {
@@ -268,10 +294,5 @@ export async function buildReleases(
         : `GitHub returned ${res.status} while looking for llama.cpp builds`
     )
   }
-  const releases = (await res.json()) as Release[]
-  if (!Array.isArray(releases)) throw new Error('GitHub returned an unexpected release listing')
-
-  const builds = releases.filter((r) => (r.assets ?? []).some((a) => /^llama-b\d+-bin-/.test(a.name)))
-  if (!builds.length) throw new Error('No llama.cpp build releases found on GitHub')
-  return builds
+  return res.json()
 }

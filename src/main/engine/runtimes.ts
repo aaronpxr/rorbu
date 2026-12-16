@@ -405,13 +405,14 @@ class RuntimeManager extends EventEmitter {
     const id = runtimeId(backend)
     this.emit('progress', { id, phase: 'resolving', received: 0, total: 0 })
 
-    const releases = await buildReleases(undefined, externalFetch)
+    const host = { platform, arch: nativeArch() }
+    const releases = await buildReleases(undefined, externalFetch, host)
 
     // The newest release that has this backend, else one that has a fallback —
     // rather than failing outright, and rather than settling for a fallback
     // because the newest release was still being uploaded.
     // The machine's own architecture: under Rosetta or Prism, a native runtime.
-    const picked = pickRelease(releases, backend, { platform, arch: nativeArch() })
+    const picked = pickRelease(releases, backend, host)
     if (!picked) {
       throw new Error(
         `llama.cpp ${releases[0]?.tag_name ?? ''} has no ${backendLabel(backend)} build for ${platform}/${nativeArch()}. ` +
